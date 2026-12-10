@@ -161,8 +161,23 @@ def rule_yaw_align(box, ctx):
     return ["E1"] if diff > math.radians(30) else []
 
 
+def rule_ghost_ground(box, ctx):
+    """Flag cuboids with too few returns above the local ground (KHANH)."""
+    ground = ctx.ground_z(box)
+    if ground is None:
+        return []
+
+    points = ctx.points_in_box(box)
+    if len(points) == 0:
+        return []
+
+    above_ground = (points[:, 2] > ground + 0.25).sum()
+    if above_ground < 5 or above_ground / len(points) < 0.15:
+        return ["E6"]
+    return []
+
+
 # Placeholder for team rules to be merged at T4:
-# - rule_ghost_ground (KHANH) -> ["E6"]
 # - rule_center_offset (DIEP) -> ["E7"]
 
 
