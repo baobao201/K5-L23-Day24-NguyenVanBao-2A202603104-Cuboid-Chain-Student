@@ -26,6 +26,13 @@
 | `L3` | `s01f30 s02f53 s05f26 s05f34 s04f04 s03f21` | `KHANH` | `DIEP` | `BAO` |
 | `L4` | `s02f28 s01f54 s03f14 s02f49 s01f13 s03f13` | `DIEP` | `BAO` | `KIEN` |
 
+### Bàn giao vòng 1 của KHANH
+
+- **L3 gửi DIEP kiểm K1.** Snapshot `snapshots/r1_L3_T.csv` có 100 hộp trên 6 frame, gồm 77 ID từ r0 và 23 ID mới. Ở frame `s05f34`, hộp Car `5302` có 93 điểm tạo một cạnh dài gần 4 m. Xe đỏ che đường nhìn ở cam07 và cam08. KHANH giữ cờ `occluded=1` và chuyển DIEP phân xử cạnh này thuộc thân xe hay hàng rào.
+- **L2 chờ lưu trên CVAT của KIEN.** KHANH đã rà 81 hộp trong `snapshots/r1_L2_T.csv` ở commit `3b26958`. Nhật ký `audit_log_r1.csv` ghi 30 phát hiện ở lượt K1, gồm 17 E6, 11 E8, một E1 và một E5. Cả 30 dòng đang ghi `da_sua=khong`. Ở `s03f28`, cam01, cam03 và cam07 đều thấy xe buýt đỏ sát nhà chờ, cách LiDAR khoảng 21,6 m. Dòng E5 để trống `box_id` vì xe chưa có hộp trong bản nhận. Khi truy cập được task L2 của KIEN, KHANH sẽ đối chiếu các ID, cập nhật từng dòng đã sửa và xuất `r1_L2_K1.csv`.
+
+- **Mốc so sánh đáy hộp của KHANH.** Trên `snapshots/r1_L3_T.csv`, 92/100 hộp có đủ điểm để ước lượng mặt đường bằng `ground_z`. Trong số đó, 9 hộp lệch đáy quá 0,20 m, tương đương 0,98 hộp trên 10 hộp đo được. Đây là ngưỡng của vòng 2. KHANH đề xuất mục tiêu 0/10 theo cùng cách đo và sẽ kiểm 8 hộp thiếu ước lượng nền bằng góc nhìn Side/Front.
+
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
 | Phần việc | Frames (giữ nguyên Vòng 1) | Tác giả (`T`) | Kiểm 1 (`K1`) | Kiểm 2 (`K2`) |

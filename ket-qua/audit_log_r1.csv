@@ -1,1 +1,31 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s01f10,p3,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam06: tán cây đỏ trải kín hộp Car (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f10,p6,Car,KIEN,KHANH,2,E6,chinh,khong,PL,"cam06: hàng bụi đỏ, không có thân xe (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s01f10,p10,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam06: hộp ôm dải phân cách và hàng cây thấp (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f10,p12,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam09: điểm bám bồn cây cạnh làn (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f10,p14,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,cam07: chỉ thấy bụi cây trong hộp Cyclist (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f10,p9,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam09: xe ở xa bị xe trắng phía trước che phần thân (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f34,p6,Pedestrian,KIEN,KHANH,2,E6,chinh,khong,PL,cam01: điểm thuộc cọc đứng cạnh đường (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f34,p8,Car,KIEN,KHANH,2,E6,chinh,khong,PL,"cam07: hai cụm đứng hai đầu hộp Car, giữa hộp là vỉa hè (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s01f34,p3,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam09: ô tô ở xa bị xe tiền cảnh che phần đầu bên trái (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p12,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,cam05: tán và thân cây trong hộp người đi xe (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p15,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,"cam09: cụm điểm sát hàng cây, không có người/xe hai bánh (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s01f46,p17,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,cam09: cụm thực vật cạnh đường (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p3,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam03: hai xe phía trước che hai bên xe đang kiểm (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p4,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam03: chỉ thấy một phần đuôi sau hàng xe (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p5,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam01: xe trắng che một phần thân xe xanh (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p9,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam03: xe đen ở tiền cảnh che phần đuôi xe phía sau (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s01f46,p19,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam03: nóc và kính sau của xe ở xa lộ phía trên xe trắng (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s03f28,p2,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam09: hộp Car trên dải phân cách trồng cây (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s03f28,p4,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam09: toàn bộ hộp Car nằm trên hàng cây phân cách (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s03f28,p5,Car,KIEN,KHANH,2,E6,chinh,khong,PL,"cam01: hộp Car ở vách nhà chờ, thấy khung kính qua hộp (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s03f28,p7,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,cam06: hộp Cyclist trên bụi cây bên đường (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s03f28,p3,Car,KIEN,KHANH,2,E1,nang,khong,PL,"cam03: đuôi xe đen phía trước hướng về LiDAR, chiều chuyển động là -y, yaw hiện hướng +y (R-004-01). Chờ lưu trên CVAT của KIEN."
+1,L2,s04f25,p8,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam09: phần dưới và một bên thân xe xa bị xe phía trước che (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s04f25,p18,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam09: xe trắng ở gần che một bên xe đen (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s04f25,p20,Car,KIEN,KHANH,2,E8,nhe,khong,PL,cam09: xe trắng phía trước che thân xe ở xa (R-004-05). Chờ lưu trên CVAT của KIEN.
+1,L2,s05f41,p8,Car,KIEN,KHANH,2,E6,chinh,khong,PL,"cam07: dải cây thấp và nền đất, không thấy thân xe; điểm trên nền cũng bị R_GHOST_GROUND gắn cờ (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s05f41,p10,Cyclist,KIEN,KHANH,2,E6,chinh,khong,PL,"cam08: bụi cây đỏ, không thấy người/xe trong hộp (R-004-04). Chờ lưu trên CVAT của KIEN."
+1,L2,s05f41,p12,Car,KIEN,KHANH,2,E6,chinh,khong,PL,cam01: gốc cây và cành cây trong hộp Car (R-004-04). Chờ lưu trên CVAT của KIEN.
+1,L2,s05f41,p6,Car,KIEN,KHANH,2,E8,nhe,khong,PL,"cam03: xe đen gần che thân xe ở xa, phần trên lộ phía sau (R-004-05). Chờ lưu trên CVAT của KIEN."
+1,L2,s03f28,,Bus,KIEN,KHANH,2,E5,nang,khong,PL,cam01/cam03/cam07: xe buýt đỏ cạnh nhà chờ. cam03 có điểm trên thân xe trong khoảng y=-15 đến -25 m. Bảy hộp trong bản nhận gồm 5 Car và 2 Cyclist. (R-004-04). Chờ lưu trên CVAT của KIEN.
