@@ -1,53 +1,51 @@
 # Báo cáo điểm yếu vòng 1 · Nhóm 004
 
-**Trạng thái trước vòng 2.** Nhật ký hiện có 55 dòng từ 5/8 lượt kiểm. L1 chờ K1 và K2, L4 chờ K2. L2 K2 đã có nhật ký của DIEP, đang chờ KIEN lưu sửa. L3 đã có đủ ba snapshot và L4 đã có bản K1. Hai đề xuất ở L3 được giữ lại trong nhật ký để BAO đối chiếu với kết quả kiểm ảnh của KHANH.
+Nhóm đã lưu snapshot của 7/8 lượt kiểm. Nhật ký có 89 dòng, gồm 87 lỗi đã sửa và 2 đề xuất mà BAO đã phân xử giữ nguyên. L1 còn thiếu lượt K2 độc lập trên bản K1 đã lưu. Số liệu dưới đây tính đến lượt L4 K2.
 
 ## Lỗi theo tác giả
 
-Bảng ghi số quan sát đến thời điểm xuất L3 K2, lấy từ `scripts/audit_report.py` với `schedule.csv`. Script tính các dòng nguồn `T` và vẫn đếm các đề xuất đang chờ phân xử. Dấu “—” biểu thị chưa nhận lượt kiểm của lô đó.
+Chỉ đếm lỗi có nguồn `T`. Lỗi có sẵn trong pre-label mang nguồn `PL`, kể cả khi tác giả và K1 đều bỏ sót.
 
-| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng theo nhật ký |
+| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BAO (L1) | — | — | — | — | — | — | — | — | — |
+| BAO (L1, đến K1) | 0 | 0 | 2 | 1 | 6 | 2 | 0 | 15 | 26 |
 | KIEN (L2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| KHANH (L3) | 0 | 0 | 0 | 1* | 0 | 2* | 0 | 0 | 3* |
-| DIEP (L4, mới có K1) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| KHANH (L3) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| DIEP (L4) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
 
-\* Trong 3 dòng của KHANH, một lỗi đã xác nhận là hộp hàng rào `s05f34 #5302` (E6). Hai dòng còn lại là `s03f21 #5320` (E6) và `s05f34 #5339` (E4). Đối chiếu cam06 cho thấy người đứng cạnh cọc đỏ. Cam05/cam09 cho thấy xe tải có cabin và thùng hàng. KHANH đã giữ hai hộp khi xuất L3 K2. Cần chốt hai dòng này với BAO trước khi dùng số tổng để tính điểm.
+Ở L3, hộp trên hàng rào `s05f34 #5302` là lỗi E6 đã xác nhận. BAO và KHANH đã đối chiếu người đứng cạnh cọc `s03f21 #5320` và xe tải phủ bạt `s05f34 #5339`. Hai đề xuất E6 và E4 này vẫn có trong nhật ký để tra cứu. Khi tạo [báo cáo JSON](audit_report_r1.json) bằng `scripts/audit_report.py` với `schedule.csv`, đầu vào gồm 87 dòng sau khi loại đúng hai đề xuất đó.
 
 ## Lỗi còn lại sau lượt K1
 
-Bảng dùng tên K1 theo lịch của lô. Cột “Gây thêm” đếm riêng các dòng K2 có nguồn `K1`. Với lô chưa có lượt K2, số bỏ lọt và số gây thêm đều chưa đo được.
+Các dòng K2 có nguồn `T` hoặc `PL` là lỗi đã có trước K1. Cột cuối đếm riêng lỗi K1 gây thêm. Dấu “—” biểu thị lượt K2 còn chờ. Tên trong bảng là vai K1 theo lịch. Codex thực hiện L1 K1 và L4 K2 cho KHANH theo phân công thay KIEN. Ở L2 K2, DIEP kiểm và bàn giao hai sửa đổi để Codex lưu trên máy KHANH.
 
-| K1 | Lô | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt theo nhật ký | Gây thêm |
+| K1 theo lịch | Lô | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Gây thêm |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BAO | L4 | — | — | — | — | — | — | — | — | — | — |
+| BAO | L4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 8 | 0 |
 | KIEN | L1 | — | — | — | — | — | — | — | — | — | — |
 | KHANH | L2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
-| DIEP | L3 | 1 | 0 | 0 | 1* | 0 | 2* | 1 | 0 | 5* | 0 |
-
-\* Ba lỗi đã sửa trên task 47 là E1 (#5238), E6 (#5213) và E7 (#5212). Hai đề xuất còn lại là hai dòng đang phân xử ở bảng trên.
+| DIEP | L3 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 3 | 0 |
 
 ## Mục tiêu trước vòng 2
 
-Đo trên sáu frame của chính tác giả, dùng snapshot `r1_L*_T.csv` cho V1 và `r2_L*_T.csv` cho V2. Với chỉ số đáy, mẫu số là số hộp có ước lượng nền `ground_z`. Mỗi người giữ cùng ngưỡng và cách đo ở hai vòng.
+Đo cùng sáu frame trên snapshot tác giả của hai vòng. Với chỉ số đáy, mẫu số chỉ gồm hộp có ước lượng mặt đường `ground_z`. Các ngưỡng cá nhân 0,10 m và 0,20 m dùng để đo cải thiện. Quy tắc R-004-02 trong guideline v1 dùng 0,30 m.
 
-| Thành viên | V1 | Mục tiêu V2 | Hành động |
+| Thành viên | Mốc vòng 1 | Mục tiêu vòng 2 | Cách thực hiện |
 | --- | --- | --- | --- |
-| KHANH | 9/92 hộp đo được lệch đáy trên 0,20 m ở L3, tương đương 0,98/10 | 0/10 hộp đo được lệch trên 0,20 m | Đối chiếu Side/Front tại các vị trí còn hộp sau K2, rà riêng 8 hộp thiếu ước lượng nền ở bản tác giả. |
-| DIEP | 13/62 hộp đo được lệch đáy trên 0,10 m ở L4, tương đương 2,10/10 | 0/10 hộp đo được lệch trên 0,10 m | Căn đáy ở Side, chạy QC, rà riêng 8 hộp thiếu ước lượng nền ở bản tác giả. |
-| BAO | Chờ xác nhận chỉ số và mẫu số | Chờ BAO | Chờ bàn giao cá nhân |
-| KIEN | Chờ xác nhận chỉ số và mẫu số | Chờ KIEN | Chờ bàn giao cá nhân |
+| BAO | L1 có 7 cờ QC/70 hộp trong 50 m (1,00/10). Có 7/69 hộp đo được lệch đáy > 0,20 m (1,01/10). | 0/10 cho cả hai chỉ số, BAO đã chốt. | Căn đáy ở Side, rà kích thước theo Bảng 4.3, đối chiếu camera rồi chạy QC trước khi lưu. |
+| KIEN | 18 hộp ma nguồn PL trong 81 hộp tác giả L2 (2,22/10). K1 phát hiện 17, K2 phát hiện 1. | Mục tiêu làm thay do Codex chọn theo yêu cầu của KHANH là 0 hộp ma/10 hộp. Chưa có xác nhận cá nhân của KIEN. | Rà cây, bụi và dải phân cách qua camera. Đếm E6 nguồn PL còn trên bản tác giả sau khi hai lượt kiểm kết thúc, chia cho số hộp của chính bản tác giả. |
+| KHANH | L3 có 9/92 hộp đo được lệch đáy > 0,20 m (0,98/10). | 0/10 hộp đo được vượt 0,20 m. | Đối chiếu Side/Front tại các vị trí còn hộp sau K2 và rà riêng 8 hộp thiếu ước lượng nền ở bản tác giả. |
+| DIEP | L4 có 13/62 hộp đo được lệch đáy > 0,10 m (2,10/10). | 0/10 hộp đo được vượt 0,10 m. | Căn đáy ở Side, chạy QC và rà riêng 8 hộp thiếu ước lượng nền ở bản tác giả. |
 
 ## Lỗi lặp lại và đề xuất đổi quy tắc
 
-| Dòng audit làm căn cứ | Đề xuất | Trạng thái |
+| Căn cứ | Đề xuất | Trạng thái |
 | --- | --- | --- |
-| L2 K1 có 17/30 dòng E6 | DX-01, đối chiếu camera và luật hộp ma trên nền | Đã duyệt |
+| L2 K1 có 17/30 dòng E6 | DX-01, đối chiếu camera và kiểm hộp ma trên nền | Đã duyệt |
 | L2 K1 có 11/30 dòng E8 | DX-02, rà che khuất qua các camera tiền cảnh | Đã duyệt |
-| L3 tác giả có 9/92 hộp đo được lệch đáy trên 0,20 m | DX-03, siết dung sai đáy | Chờ duyệt. Guideline v1 vẫn dùng 0,30 m. |
+| L3 tác giả có 9/92 hộp đo được lệch đáy trên 0,20 m | DX-03, siết dung sai đáy | Chờ duyệt |
 | L2 K1 có 1 E1 và 1 E5 ở s03f28 | DX-04, kiểm hướng xe và quét phương tiện lớn cạnh nhà chờ | Đã duyệt |
 
-Nguồn đối chiếu của nhóm nằm trong [nhật ký vòng 1](audit_log_r1.csv), [bàn giao CVAT](session.md) và [đơn đổi quy tắc](cr_form.csv).
+Xem [nhật ký vòng 1](audit_log_r1.csv), [bàn giao CVAT](session.md) và [đơn đổi quy tắc](cr_form.csv).
 
 Báo cáo này là phản hồi nghề nghiệp, không dùng để xếp hạng.

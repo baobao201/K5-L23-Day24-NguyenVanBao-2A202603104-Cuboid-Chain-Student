@@ -74,6 +74,22 @@ KHANH đã đối chiếu 5 ca trên bản K1, lưu 3 sửa đổi trên task 47
 Đối chiếu toàn bộ bản ghi trên máy chủ với K1 cho thấy chỉ ba ID đầu trong bảng thay đổi. Hai đề xuất cuối vẫn có ghi chú phản hồi trong nhật ký để BAO đối chiếu. Khi chốt báo cáo, cần phân xử hai dòng này vì `audit_report.py` đếm cả các dòng có `da_sua=khong`.
 - **Phân xử của BAO cho 2 ca giữ lại ở `L3 K2`:** đồng ý kết luận đối chiếu ảnh camera của `KHANH` (`cam06` xác nhận người đứng ở `s03f21 #5320` và `cam05/cam09` xác nhận xe tải phủ bạt `s05f34 #5339`), giữ nguyên cả hai hộp trong `r1_L3_K2.csv` và đánh dấu hai đề xuất này đã chốt phương án giữ nguyên (đề nghị `KHANH` loại khỏi bảng lỗi xác nhận khi cập nhật `member_report`).
 
+### Bản lưu L1, L2 và L4 trên máy KHANH
+
+Theo yêu cầu của KHANH, Codex đã dựng ba task CVAT 2.83.0 trên máy KHANH từ các snapshot bàn giao. Task 29 của BAO và task 23 của DIEP là task gốc trên máy của từng người. Các liên kết localhost dưới đây mở trên máy KHANH. Mỗi task mới có 6 frame và 7 ảnh camera cho mỗi frame. CSV dùng ID do CVAT cấp khi ghi lên task mới. Tổng cộng 206 cuboid xuất từ phản hồi GET sau lưu đã khớp theo frame, lớp, tọa độ, kích thước, yaw và thuộc tính che khuất. Tra cặp frame và ID ở [bảng đối chiếu](doi_chieu_id_cvat_r1.csv).
+
+| Lượt | Người kiểm và người lưu | Snapshot nhận → bản lưu | Kết quả QC trên bản lưu |
+| --- | --- | --- | --- |
+| [L1 K1 · task 48, job 47](http://localhost:8080/tasks/48/jobs/47) | Codex làm cho KHANH ở lượt phân công KIEN | L1 T của BAO (71) → [L1 K1 (74)](snapshots/r1_L1_K1.csv) | 3 cờ trên 2 hộp |
+| [L2 K2 · task 49, job 48](http://localhost:8080/tasks/49/jobs/48) | DIEP kiểm K2. Codex đối chiếu và lưu cho KHANH ở phần bàn giao KIEN | L2 K1 (65) → [L2 K2 (64)](snapshots/r1_L2_K2.csv) | 0 cờ |
+| [L4 K2 · task 50, job 49](http://localhost:8080/tasks/50/jobs/49) | Codex làm cho KHANH ở lượt phân công KIEN | L4 K1 do DIEP lưu (68) → [L4 K2 (68)](snapshots/r1_L4_K2.csv) | 1 cờ E2 đã có ở bản K1 |
+
+**L1.** Lượt K1 thêm 6 vật, bỏ 2 hộp E6 và 1 hộp ngoài 50 m (ID cũ 4647, cách 51,2 m). Các sửa đổi còn lại gồm nới chiều dài 2 hộp Cyclist, đổi 1 van chở hàng thành Truck và bật che khuất cho 15 hộp. Hộp ngoài phạm vi chỉ xuất hiện trong bảng đối chiếu. Ở `s05f05 #5413`, mặt trước xe tải xanh rõ trên cam09, chiều dài ước lượng vì cabin che đuôi. Trên bản K1, `s01f52 #5350` có 28 điểm, cam03 cho thấy phần đuôi xe bị che giữa các xe cùng làn (cờ E1). Ở `s02f19 #5357`, cam05/cam09 cho thấy xe sau dải phân cách. Đáy −2,16 m, nền ước lượng +1,83 m gây cờ E2 và E6. Không dùng giá trị nền đó để nâng hộp.
+
+**L2.** Codex đối chiếu 15 điểm của hộp `s01f10/p11` với bụi cây trên cam05/cam09 rồi xóa. Ở `s01f34/p4`, cam07 cho thấy tay người lái và ghi đông phía trái ảnh. Đã xoay yaw từ 1,8996 lên 5,0412 rad. ID mới là 5425. Cả hai dòng DIEP bàn giao đều đã ghi `da_sua=co`.
+
+**L4.** Đã đảo hướng các ID cũ 1533, 1541, 1564 và 1568. Đã bật che khuất cho 1549, 1559, 1563 và 1568. ID mới 5530 ở `s03f13` là 1581 trên task của DIEP. Cờ đáy ở đây đã được đối chiếu với mặt đường thật khoảng −1,61 m ở K1.
+
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
 | Phần việc | Frames (giữ nguyên Vòng 1) | Tác giả (`T`) | Kiểm 1 (`K1`) | Kiểm 2 (`K2`) |
