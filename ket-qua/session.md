@@ -12,7 +12,7 @@
 
 | Bí danh | Họ và tên | MSSV | GitHub | Phần việc (`T`) | Vai phụ trách cố định | Task ID CVAT |
 |---|---|---|---|---|---|---|
-| `BAO` | Nguyễn Văn Bảo | `2A202603104` | `@baobao201` | `L1` | Team Lead & Script Lead (kiêm Điều phối) | `_(chờ tạo task L1)_` |
+| `BAO` | Nguyễn Văn Bảo | `2A202603104` | `@baobao201` | `L1` | Team Lead & Script Lead (kiêm Điều phối) | `29` |
 | `KIEN` | Hồ Trung Kiên | `2A202603090` | `@TrungKien0905` | `L2` | Guideline Owner | `_(chờ tạo task L2)_` |
 | `KHANH` | Vũ Duy Khanh | `2A202603142` | `@o0DzeroK0o` | `L3` | Audit Lead | `47` (máy KHANH, job `46`) |
 | `DIEP` | Nguyễn Tuấn Điệp | `2A202603057` | `@diepnguyentuan` | `L4` | QA Lead (QC 5 & Gold) | `23` (máy DIEP, `D14-DAY24-NHOM004-L4-A`) |
