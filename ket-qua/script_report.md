@@ -17,7 +17,7 @@
 | 4 | `rule_overlap` | `R_OVERLAP` | `E6` | `BAO` | Hai hộp gần nhau (`≤ 20 m`) có `BEV-IoU > 0,30` (nghi hộp trùng / hộp ma) |
 | 5 | `rule_yaw_align` | `R_YAW_ALIGN` | `E1` | `KIEN` | Xe thân dài cô lập (`Car`/`Truck`/`Bus`, `l >= 1,4w`, `>= 15` điểm trên nền) có trục chính PCA cụm điểm lệch `yaw` hộp `> 30°` |
 | 6 | `rule_ghost_ground` | `R_GHOST_GROUND` | `E6` | `KHANH` | Với hộp có điểm và ước lượng được nền, gắn cờ khi dưới 5 điểm hoặc dưới 15% số điểm cao hơn nền 0,25 m. Kiểm lại vật thật trên camera trước khi xóa. |
-| 7 | `rule_center_offset` | `R_CENTER_OFFSET` | `E7` | `DIEP` | `_(chờ ghép ở T4)_` |
+| 7 | `rule_center_offset` | `R_CENTER_OFFSET` | `E7` | `DIEP` | Với hộp không che khuất (`occluded=0`) có `>= 15` điểm cao hơn nền `ground + 0,25 m`, tách độ lệch tâm cụm điểm theo tia LiDAR để tránh cờ nhầm do tự che khuất một mặt (`radial < 0`): gắn cờ `E7` khi tâm cụm điểm lệch ra xa LiDAR `radial_out > 0,35 m` hoặc lệch ngang tia `cross_ray > max(0,75 m; 0,28 × l)`. |
 
 ---
 
