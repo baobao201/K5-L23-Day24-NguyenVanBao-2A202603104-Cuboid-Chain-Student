@@ -118,3 +118,20 @@ Codex đã chiếu lại toàn bộ 74 hộp K1 lên ảnh camera của sáu fra
 - **Thay đổi áp dụng ở Vòng 2:** giữ nguyên `T` và `frames`, đổi chỗ `K1 ↔ K2` qua `scripts/session.py --round 2` (`schedule_r2.csv`). Hoàn thành 12 snapshot Vòng 2 qua Cổng QC `checks.py` (`0` cờ thật trên cả 4 bản chốt `r2_L{1..4}_K2.csv`, kèm `audit_log_r2.csv` `50` dòng có cột `co_bi_script_co`).
 - **Nghiệm thu QC 5:** Khóa SHA256 bộ `r2_L{1..4}_K2.csv` (`304` hộp `≤ 50 m`); lấy mẫu `64` hộp (`seed=404`, `16/lô`, `33` hộp frame khó, `6` `Truck/Bus`, `27` hộp `30–50 m`) trong `qc5.csv` và quét `4` frame chéo (`s03f35`, `s01f34`, `s01f30`, `s02f49`) trong `qc5-frames.csv`. Kết quả `0/64` lỗi (`Wilson 95% CI: 0,0–5,7%`), `0/4` frame có `E5` -> **`Release`** (`ket-qua/decision.md`).
 - **Mở Gold (`T8`):** Bộ `gold_report.md` và Slide 5 của `present.pdf` giữ đúng số liệu thật `r0 → v0 → v1` (`214,6 cuboid/giờ`, tiết kiệm `25,6%`) và chừa sẵn bảng đối chiếu Gold chờ Coach mở tại phút `200`.
+
+### Đối chiếu CVAT trên máy KHANH sau bàn giao vòng 2
+
+BAO đã thực hiện các lượt vòng 2 và bàn giao đủ 12 snapshot tại commit `7838b3d`. Codex đã đồng bộ các nhãn đó lên bốn task của KHANH. Trước khi ghi, cả 304 hộp trên máy KHANH khớp với bốn bản K2 vòng 1 ở `d119df6`. Với mỗi lô, Codex áp các thay đổi theo thứ tự T → K1 → K2, đọc lại toàn bộ nhãn trên CVAT và xuất CSV ngay sau từng lượt.
+
+| Lô | Task / job trên máy KHANH | Lượt phân công cho KHANH, KIEN | Hộp đổi ở T / K1 / K2¹ | Hộp khớp ở K2 | Cờ QC ở K2 |
+| --- | --- | --- | ---: | ---: | ---: |
+| L1 | [48 / 47](http://localhost:8080/tasks/48/jobs/47) | KHANH K1, KIEN K2 | 8 / 5 / 6 | 74/74 | 3 |
+| L2 | [49 / 48](http://localhost:8080/tasks/49/jobs/48) | KIEN T, KHANH K2 | 17 / 12 / 4 | 64/64 | 0 |
+| L3 | [47 / 46](http://localhost:8080/tasks/47/jobs/46) | KHANH T | 16 / 12 / 5 | 98/98 | 1 |
+| L4 | [50 / 49](http://localhost:8080/tasks/50/jobs/49) | KIEN K1 | 12 / 3 / 3 | 68/68 | 1 |
+
+¹ T so với K2 vòng 1, K1 so với T, K2 so với K1. Các ô đếm số ID có ít nhất một trường thay đổi. Cả 50 dòng K1/K2 trong [nhật ký vòng 2](audit_log_r2.csv) khớp với tập ID đã đổi theo từng lượt. Tên thành viên ở cột vai thể hiện lịch phân công. Lần đồng bộ này sử dụng các quyết định nhãn của BAO.
+
+Cả 12 CSV xuất từ phản hồi GET khớp dữ liệu nhãn của bản bàn giao ở từng frame, ID, lớp, tọa độ tâm, kích thước, yaw và cờ che khuất. Bốn bản K2 có tổng cộng 304 hộp trên 24 frame. Khi chạy `ket-qua/checks.py` trên các bản xuất K2 với Data-VF, năm cờ còn lại nằm ở các ID 5350, 5357, 5238 và 5530 đã được BAO giải thích trong [quyết định QC5](decision.md).
+
+[Bảng đối chiếu 12 lần xuất](doi_chieu_cvat_r2.csv) ghi SHA-256 của CSV xuất trực tiếp và của CSV nhóm bàn giao trên Windows (CRLF). Một số giá trị trong bản bàn giao được viết đủ sáu chữ số thập phân, ví dụ `3.950000` so với `3.95` trong CSV xuất trực tiếp. Bốn SHA-256 của tệp bàn giao K2 khớp với quyết định Release.
