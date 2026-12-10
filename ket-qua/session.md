@@ -90,6 +90,18 @@ Theo yêu cầu của KHANH, Codex đã dựng ba task CVAT 2.83.0 trên máy KH
 
 **L4.** Đã đảo hướng các ID cũ 1533, 1541, 1564 và 1568. Đã bật che khuất cho 1549, 1559, 1563 và 1568. ID mới 5530 ở `s03f13` là 1581 trên task của DIEP. Cờ đáy ở đây đã được đối chiếu với mặt đường thật khoảng −1,61 m ở K1.
 
+### L1 K2 · lượt tự kiểm bổ sung theo yêu cầu KHANH
+
+Codex đã chiếu lại toàn bộ 74 hộp K1 lên ảnh camera của sáu frame, đối chiếu bảy ca ở nhiều góc và chạy lại QC trên dữ liệu VF. Ba xe còn thiếu thuộc tính che khuất theo R-004-05. Codex bật `occluded=1` trên task 48, job 47. Sau khi lưu, GET trả đủ 74 hộp. So với GET trước sửa, đúng ba thuộc tính này thay đổi. Hai lượt L1 cùng do Codex làm cho KHANH. Nhóm vẫn cần người thứ hai kiểm độc lập theo [TEAM](TEAM.md).
+
+| Frame | ID task 48 | Dấu hiệu trên camera |
+| --- | ---: | --- |
+| s03f00 | 5370 | Ở cam01/cam03 và cam06, xe gần che góc dưới bên trái và sườn xe có mảng đỏ ở đuôi. |
+| s04f22 | 5379 | Ở cam01/cam03/cam06, xe bạc gần che phần bên phải và phần dưới thân xe phía sau. |
+| s04f22 | 5401 | Cam07 cho thấy xe bạc gần che hầu hết sườn xe xa. Cam08 thấy phần đuôi xe xa. |
+
+[CSV L1 sau tự kiểm](snapshots/r1_L1_K2.csv) vẫn có ba cờ QC ở #5350 và #5357, với căn cứ camera và nền đã nêu trên. Ở `s03f35 #5378`, cam08 thấy người mặc áo cam đứng bên lề. Ở `s05f05 #5413`, cam09 thấy mặt trước xe tải. Giữ hình học của hai hộp này.
+
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
 | Phần việc | Frames (giữ nguyên Vòng 1) | Tác giả (`T`) | Kiểm 1 (`K1`) | Kiểm 2 (`K2`) |

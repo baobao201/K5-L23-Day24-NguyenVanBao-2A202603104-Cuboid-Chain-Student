@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu vòng 1 · Nhóm 004
 
-Nhóm đã lưu snapshot của 7/8 lượt kiểm. Nhật ký có 89 dòng, gồm 87 lỗi đã sửa và 2 đề xuất mà BAO đã phân xử giữ nguyên. L1 còn thiếu lượt K2 độc lập trên bản K1 đã lưu. Số liệu dưới đây tính đến lượt L4 K2.
+Nhóm có đủ 12 snapshot vòng 1. Nhật ký có 92 dòng, gồm 90 lỗi đã sửa và 2 đề xuất mà BAO đã phân xử giữ nguyên. Ở L1, Codex kiểm lần hai trên bản K1 đã lưu và sửa thêm 3 lỗi E8. K1 và K2 của lô này do cùng một bên thực hiện cho KHANH. Điều kiện hai người kiểm độc lập trong TEAM.md vẫn còn mở.
 
 ## Lỗi theo tác giả
 
@@ -8,21 +8,21 @@ Chỉ đếm lỗi có nguồn `T`. Lỗi có sẵn trong pre-label mang nguồn
 
 | Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BAO (L1, đến K1) | 0 | 0 | 2 | 1 | 6 | 2 | 0 | 15 | 26 |
+| BAO (L1, gồm lượt tự kiểm bổ sung) | 0 | 0 | 2 | 1 | 6 | 2 | 0 | 18 | 29 |
 | KIEN (L2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | KHANH (L3) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | DIEP (L4) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
 
-Ở L3, hộp trên hàng rào `s05f34 #5302` là lỗi E6 đã xác nhận. BAO và KHANH đã đối chiếu người đứng cạnh cọc `s03f21 #5320` và xe tải phủ bạt `s05f34 #5339`. Hai đề xuất E6 và E4 này vẫn có trong nhật ký để tra cứu. Khi tạo [báo cáo JSON](audit_report_r1.json) bằng `scripts/audit_report.py` với `schedule.csv`, đầu vào gồm 87 dòng sau khi loại đúng hai đề xuất đó.
+Ở L3, hộp trên hàng rào `s05f34 #5302` là lỗi E6 đã xác nhận. BAO và KHANH đã đối chiếu người đứng cạnh cọc `s03f21 #5320` và xe tải phủ bạt `s05f34 #5339`. Hai đề xuất E6 và E4 này vẫn có trong nhật ký để tra cứu. Khi tạo [báo cáo JSON](audit_report_r1.json) bằng `scripts/audit_report.py` với `schedule.csv`, đầu vào gồm 90 dòng sau khi loại đúng hai đề xuất đó.
 
 ## Lỗi còn lại sau lượt K1
 
-Các dòng K2 có nguồn `T` hoặc `PL` là lỗi đã có trước K1. Cột cuối đếm riêng lỗi K1 gây thêm. Dấu “—” biểu thị lượt K2 còn chờ. Tên trong bảng là vai K1 theo lịch. Codex thực hiện L1 K1 và L4 K2 cho KHANH theo phân công thay KIEN. Ở L2 K2, DIEP kiểm và bàn giao hai sửa đổi để Codex lưu trên máy KHANH.
+Các dòng K2 có nguồn `T` hoặc `PL` là lỗi đã có trước K1. Cột cuối đếm riêng lỗi K1 gây thêm. Tên trong bảng là vai K1 theo lịch. Codex thực hiện L1 K1 và L4 K2 cho KHANH ở lượt phân công KIEN. Ba lỗi L1 do Codex phát hiện khi tự kiểm lại bản đã lưu. Ở L2 K2, DIEP kiểm và bàn giao hai sửa đổi để Codex lưu trên máy KHANH.
 
 | K1 theo lịch | Lô | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Gây thêm |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | BAO | L4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 8 | 0 |
-| KIEN | L1 | — | — | — | — | — | — | — | — | — | — |
+| KIEN (Codex làm thay) | L1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 |
 | KHANH | L2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
 | DIEP | L3 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 3 | 0 |
 

@@ -23,7 +23,7 @@
     {
       "tac_gia": "BAO",
       "ma_loi": "E8",
-      "so_loi": 15
+      "so_loi": 18
     },
     {
       "tac_gia": "DIEP",
@@ -71,6 +71,11 @@
       "k1": "KHANH",
       "ma_loi": "E6",
       "so_loi": 1
+    },
+    {
+      "k1": "KIEN",
+      "ma_loi": "E8",
+      "so_loi": 3
     }
   ]
 }
