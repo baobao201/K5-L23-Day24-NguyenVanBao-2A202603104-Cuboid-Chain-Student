@@ -15,7 +15,7 @@
 | `BAO` | Nguyễn Văn Bảo | `2A202603104` | `@baobao201` | `L1` | Team Lead & Script Lead (kiêm Điều phối) | `_(chờ tạo task L1)_` |
 | `KIEN` | Hồ Trung Kiên | `2A202603090` | `@TrungKien0905` | `L2` | Guideline Owner | `_(chờ tạo task L2)_` |
 | `KHANH` | Vũ Duy Khanh | `2A202603142` | `@o0DzeroK0o` | `L3` | Audit Lead | `47` (máy KHANH, job `46`) |
-| `DIEP` | Nguyễn Tuấn Điệp | `2A202603057` | `@diepnguyentuan` | `L4` | QA Lead (QC 5 & Gold) | `1` (máy DIEP, job `1`) |
+| `DIEP` | Nguyễn Tuấn Điệp | `2A202603057` | `@diepnguyentuan` | `L4` | QA Lead (QC 5 & Gold) | `23` (máy DIEP, `D14-DAY24-NHOM004-L4-A`) |
 
 ## 2. Lịch chuyền tay Vòng 1 (`ket-qua/schedule.csv`)
 
@@ -32,6 +32,12 @@
 - **L2 đã lưu K1 gửi DIEP kiểm K2.** `KIEN` đã áp dụng đủ 30 phát hiện của `KHANH` từ `r1_L2_T.csv` (xóa 17 `E6`, bật `occluded=1` cho 11 `E8`, đảo hướng `E1` ở `s03f28 #p3`, thêm `Bus p8` cho `E5` ở `s03f28` tại khoảng cách ~21,7 m khớp `cam03` và đám mây điểm LiDAR), cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L2_K1.csv` (**65 hộp**, 0 cờ `checks.py`). Sẵn sàng cho `DIEP` kiểm K2 của `L2`.
 
 - **Mốc so sánh đáy hộp của KHANH.** Trên `snapshots/r1_L3_T.csv`, 92/100 hộp có đủ điểm để ước lượng mặt đường bằng `ground_z`. Trong số đó, 9 hộp lệch đáy quá 0,20 m, tương đương 0,98 hộp trên 10 hộp đo được. Đây là ngưỡng của vòng 2. KHANH đề xuất mục tiêu 0/10 theo cùng cách đo và sẽ kiểm 8 hộp thiếu ước lượng nền bằng góc nhìn Side/Front.
+
+### Bàn giao vòng 1 của DIEP
+
+- **L4 gửi BAO kiểm K1.** Đã áp sửa trên CVAT Task `23` và xuất `snapshots/r1_L4_T.csv` (**70 hộp** trên 6 frame, **0 cờ `checks.py`**; đã xóa 119 hộp ma `E6` từ `r0_L4.csv`, hạ đáy 26 hộp sát chuẩn Gold `≤ 0,20 m`, bật `occluded=1` cho 10 hộp, đổi lớp `s03f14 #1573` từ `Car` sang `Truck`). Sẵn sàng cho `BAO` kiểm K1 của `L4`.
+- **L3 (K1 · DIEP bàn giao KHANH).** Đã kiểm `snapshots/r1_L3_T.csv` và phân xử ca `s05f34 #5302` (`Car`): trên `cam07/cam08` + BEV, cụm 93 điểm thẳng hàng liên tục với dải hàng rào dọc `x = -24 m` (`y = 2..18 m`), không phải thân xe → đã ghi 1 phát hiện `E6` (`da_sua=khong`) vào `ket-qua/audit_log_r1.csv`. Nhờ `KHANH` áp sửa trên CVAT local, cập nhật `da_sua=co` và xuất `snapshots/r1_L3_K1.csv`.
+- **L2 (K2 · DIEP bàn giao KIEN).** Đã kiểm lượt 3 trên `snapshots/r1_L2_K1.csv` (65 hộp) và ghi 2 phát hiện vào `ket-qua/audit_log_r1.csv` (`s01f10 #p11` `E6 chinh`, `s01f34 #p4` `E1 nang`, hiện để `da_sua=khong`). Nhờ `KIEN` áp sửa trên CVAT local, cập nhật `da_sua=co` và xuất `snapshots/r1_L2_K2.csv`.
 
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
