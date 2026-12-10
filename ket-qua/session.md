@@ -51,7 +51,12 @@
   - `3 × E5` (thiếu vật): `s01f13 Bus` (~24,1 m, `nang`), `s03f13 Car` van trắng (~27,9 m, `nang`), `s03f14 Car` van trắng (~31,9 m, `chinh`).
   - Nhờ `DIEP` áp sửa trên CVAT Task `23`, cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L4_K1.csv` để chuyển `KIEN` kiểm K2.
 - **L4 đã lưu K1 gửi KIEN kiểm K2.** `DIEP` đã áp đủ 17/17 phát hiện của `BAO` trên CVAT Task `23` (xoay 180° 5 `E1`, xóa 5 `E6`, đổi lớp `s03f13 #1555 → Truck`, bật `occluded=1` cho 3 `E8`, thêm 3 hộp `E5` mới đã kiểm ảnh chiếu 3D→2D: `s01f13 #1580 Bus`, `s03f13 #1581 Car`, `s03f14 #1582 Car`), cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L4_K1.csv` (**68 hộp** trên 6 frame). Khi chạy `checks.py`, 67/68 hộp có 0 cờ; riêng hộp mới `s03f13 #1581` có 1 cờ nhầm `E2/R_DAY` do tường rào dọc `x = 5,5 m` kéo ước lượng `ground_z` ảo lên `-0,37 m` trong khi mặt đường thật đo ở `-1,61 m` (khớp `s03f14 #1582` và ảnh `cam09`) — giữ nguyên đáy sát nền thật `-1,61 m` và ghi nhận làm ví dụ cờ nhầm cho `script_report.md`. Sẵn sàng cho `KIEN` kiểm K2 của `L4`.
-- **L3 sẵn sàng cho BAO kiểm K2.** KHANH đã lưu sửa trên task 47 và push [bản K1 gồm 99 hộp](snapshots/r1_L3_K1.csv) ở commit `2ffbc56`.
+- **L3 (K2 · BAO bàn giao KHANH).** Đã kiểm toàn bộ **99 hộp** trong [snapshots/r1_L3_K1.csv](snapshots/r1_L3_K1.csv) bằng ảnh camera (`cam01..cam09`), LiDAR BEV 50 m và `checks.py` (cờ duy nhất `s03f21 #5212` `R_CENTER_OFFSET` là lệch tâm thật), ghi **5 phát hiện** (`da_sua=khong`) vào `ket-qua/audit_log_r1.csv`:
+  - `2 × E6` (`chinh`, hộp ma): `s03f21 #5213` (`Car` trên bồn cây/vỉa hè sau `#5318`, nguồn `PL`) và `s03f21 #5320` (`Pedestrian` trên cột đèn/cọc đảo giao thông, nguồn `T`).
+  - `1 × E1` (`nang`, sai hướng ~90°): `s04f04 #5238` (`Car` đang đi thẳng `-y` ~270° nhưng `yaw=2°`, nguồn `PL`).
+  - `1 × E4` (`chinh`, sai lớp `Truck → Bus`): `s05f34 #5339` (xe buýt thân liền `10,55 × 2,55 × 3,15 m`, nguồn `T`).
+  - `1 × E7` (`chinh`, lệch tâm — khớp cờ `R_CENTER_OFFSET`): `s03f21 #5212` (`Car` lệch lên trước ~0,5 m so với thân xe, nguồn `PL`).
+  - Nhờ `KHANH` áp sửa trên CVAT Task `47`, cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L3_K2.csv` (bản nhãn v0 của `L3`).
 
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
