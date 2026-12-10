@@ -131,8 +131,37 @@ def rule_overlap(box, ctx):
     return []
 
 
+def rule_yaw_align(box, ctx):
+    """Flag isolated elongated vehicles whose heading deviates > 30 deg from the object point axis (KIEN)."""
+    if box["cls"] not in {"Car", "Truck", "Bus"} or box["l"] < 1.4 * box["w"]:
+        return []
+    if ctx.neighbors(box, max(box["l"], box["w"]) + 1.5):
+        return []
+    ground = ctx.ground_z(box)
+    z_min = ground + 0.20 if ground is not None else box["z"] - box["h"] / 2 + 0.20
+    z_max = box["z"] + box["h"] / 2 + 0.25
+    dx = ctx.points[:, 0] - box["x"]
+    dy = ctx.points[:, 1] - box["y"]
+    r2 = dx * dx + dy * dy
+    rad = box["l"] / 2 + 0.3
+    mask = (r2 <= rad * rad) & (ctx.points[:, 2] > z_min) & (ctx.points[:, 2] <= z_max)
+    above = ctx.points[mask, :2]
+    if len(above) < 15:
+        return []
+    centered = above - above.mean(axis=0)
+    eigvals, eigvecs = np.linalg.eigh(np.cov(centered, rowvar=False))
+    if eigvals[1] / max(float(eigvals[0]), 1e-6) < 4.0:
+        return []
+    major = eigvecs[:, 1]
+    proj = centered @ major
+    if float(proj.max() - proj.min()) <= box["w"] * 1.15:
+        return []
+    pca_yaw = math.atan2(float(major[1]), float(major[0]))
+    diff = abs((pca_yaw - box["yaw"] + math.pi / 2) % math.pi - math.pi / 2)
+    return ["E1"] if diff > math.radians(30) else []
+
+
 # Placeholder for team rules to be merged at T4:
-# - rule_yaw_align (KIEN) -> ["E1"]
 # - rule_ghost_ground (KHANH) -> ["E6"]
 # - rule_center_offset (DIEP) -> ["E7"]
 

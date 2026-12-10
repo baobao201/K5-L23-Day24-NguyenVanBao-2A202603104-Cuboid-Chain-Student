@@ -15,7 +15,7 @@
 | 2 | `rule_size` | `R_SIZE` | `E3` | Starter | Kích thước `l, w, h` ngoài dải Bảng 4.3 `± 15%` *(cập nhật ở V2 theo Đơn đổi YC)* |
 | 3 | `rule_pts` | `R_PTS` | `E6` | Starter | Số điểm LiDAR bên trong hộp `< 5` |
 | 4 | `rule_overlap` | `R_OVERLAP` | `E6` | `BAO` | Hai hộp gần nhau (`≤ 20 m`) có `BEV-IoU > 0,30` (nghi hộp trùng / hộp ma) |
-| 5 | `rule_yaw_align` | `R_YAW_ALIGN` | `E1` | `KIEN` | `_(chờ ghép ở T4)_` |
+| 5 | `rule_yaw_align` | `R_YAW_ALIGN` | `E1` | `KIEN` | Xe thân dài cô lập (`Car`/`Truck`/`Bus`, `l >= 1,4w`, `>= 15` điểm trên nền) có trục chính PCA cụm điểm lệch `yaw` hộp `> 30°` |
 | 6 | `rule_ghost_ground` | `R_GHOST_GROUND` | `E6` | `KHANH` | `_(chờ ghép ở T4)_` |
 | 7 | `rule_center_offset` | `R_CENTER_OFFSET` | `E7` | `DIEP` | `_(chờ ghép ở T4)_` |
 

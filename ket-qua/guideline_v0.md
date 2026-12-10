@@ -1,4 +1,4 @@
-# Guideline gán nhãn Cuboid 3D v0 · Nhóm `N01` (`BAO`, `KIEN`, `KHANH`, `DIEP`)
+# Guideline gán nhãn Cuboid 3D v0 · Nhóm `004` (`BAO`, `KIEN`, `KHANH`, `DIEP`)
 
 > **Phiên bản:** v0 (T1 · Khóa trước Vòng 1). Tài liệu tối đa 1 trang, áp dụng thống nhất trên cả 4 phần việc `L1–L4`.
 
@@ -16,12 +16,12 @@
 | `Pedestrian` | 0,3 – 0,9 | 0,3 – 0,9 | 0,9 – 1,95 | $\pm 15\%$ |
 
 ## 2. Quy tắc đo được (v0)
-1. **`[R-N01-01]` Hướng đầu xe (`E1`):** Xác định đầu/đuôi bằng ảnh camera (đèn pha = đầu, đèn hậu đỏ = đuôi; xe đỗ cùng chiều làn đường). Độ lệch `yaw` $\le 30^\circ$; lệch $30^\circ\text{–}90^\circ$ ghi `E1` mức `chinh`, lệch $> 90^\circ$ (ngược đầu) ghi `E1` mức `nang`.
-2. **`[R-N01-02]` Đáy chạm mặt đường (`E2`):** Căn ở góc nhìn Side/Front bằng cách **hạ/nâng cả hộp** sao cho đáy $z - h/2$ sát hàng điểm mặt đất; khoảng hở hoặc chìm $\le 0{,}30\text{ m}$. Vượt ngưỡng ghi `E2` mức `chinh`.
-3. **`[R-N01-03]` Kích thước & Tâm (`E3`, `E7`):** Ba chiều $(l, w, h)$ nằm trong Bảng 4.3 ($\pm 15\%$ ở V0); tâm cụm điểm trùng tâm hộp ở view Top, lệch $\le 0{,}30\text{ m}$. Vượt ngưỡng ghi `E3` / `E7` mức `chinh`.
-4. **`[R-N01-04]` Thưa điểm & Vật bị thiếu (`E5`, `E6`):** Vật trong $\le 50\text{ m}$ có $\ge 5$ điểm LiDAR hoặc thấy rõ trên camera phải có hộp (thiếu $\le 30\text{ m}$ = `E5` `nang`; $> 30\text{–}50\text{ m}$ = `E5` `chinh`). Hộp $< 5$ điểm, chỉ ôm nền đất/tường/cây hoặc trùng lặp `IoU > 0,30` là hộp ma (`E6` `chinh`).
-5. **`[R-N01-05]` Ranh giới `Car`/`Truck` & Che khuất (`E4`, `E8`):** SUV, MPV, bán tải dân dụng thuộc dải xe con $\rightarrow$ `Car`; xe tải thùng, xe chuyên dụng hoặc van chở hàng ($l > 5{,}3\text{ m}$ hoặc $h > 2{,}1\text{ m}$) $\rightarrow$ `Truck`; xe buýt thân liền ($l \in [10{,}0;\ 18{,}5]\text{ m}$) $\rightarrow$ `Bus`. Bật `occluded=1` khi bị che mất $\ge 15\text{–}20\%$ thân vật trên camera/LiDAR (`E8` `nhe`).
-6. **`[R-N01-06]` Ranh giới `Pedestrian`/`Cyclist` & Ca mơ hồ (`E4`):** Người đang ngồi/lái xe hai bánh $\rightarrow$ `Cyclist` (1 hộp bao cả người và xe); người đi bộ hoặc dắt xe bằng chân trên mặt đường $\rightarrow$ `Pedestrian` (nhầm giữa hai lớp này ghi `E4` `nang`). Ca thiếu bằng chứng phải ghi mã frame, dấu hiệu và chuyển phân xử, không sửa quy tắc bằng miệng.
+1. **`[R-004-01]` Hướng đầu xe (`E1`):** Xác định đầu/đuôi bằng ảnh camera (đèn pha = đầu, đèn hậu đỏ = đuôi; xe đỗ cùng chiều làn đường). Độ lệch `yaw` $\le 30^\circ$; lệch $30^\circ\text{–}90^\circ$ ghi `E1` mức `chinh`, lệch $> 90^\circ$ (ngược đầu) ghi `E1` mức `nang`.
+2. **`[R-004-02]` Đáy chạm mặt đường (`E2`):** Căn ở góc nhìn Side/Front bằng cách **hạ/nâng cả hộp** sao cho đáy $z - h/2$ sát hàng điểm mặt đất; khoảng hở hoặc chìm $\le 0{,}30\text{ m}$. Vượt ngưỡng ghi `E2` mức `chinh`.
+3. **`[R-004-03]` Kích thước & Tâm (`E3`, `E7`):** Ba chiều $(l, w, h)$ nằm trong Bảng 4.3 ($\pm 15\%$ ở V0); tâm cụm điểm trùng tâm hộp ở view Top, lệch $\le 0{,}30\text{ m}$. Vượt ngưỡng ghi `E3` / `E7` mức `chinh`.
+4. **`[R-004-04]` Thưa điểm & Vật bị thiếu (`E5`, `E6`):** Vật trong $\le 50\text{ m}$ có $\ge 5$ điểm LiDAR hoặc thấy rõ trên camera phải có hộp (thiếu $\le 30\text{ m}$ = `E5` `nang`; $> 30\text{–}50\text{ m}$ = `E5` `chinh`). Hộp $< 5$ điểm, chỉ ôm nền đất/tường/cây hoặc trùng lặp `IoU > 0,30` là hộp ma (`E6` `chinh`).
+5. **`[R-004-05]` Ranh giới `Car`/`Truck` & Che khuất (`E4`, `E8`):** SUV, MPV, bán tải dân dụng thuộc dải xe con $\rightarrow$ `Car`; xe tải thùng, xe chuyên dụng hoặc van chở hàng ($l > 5{,}3\text{ m}$ hoặc $h > 2{,}1\text{ m}$) $\rightarrow$ `Truck`; xe buýt thân liền ($l \in [10{,}0;\ 18{,}5]\text{ m}$) $\rightarrow$ `Bus`. Bật `occluded=1` khi bị che mất $\ge 15\text{–}20\%$ thân vật trên camera/LiDAR (`E8` `nhe`).
+6. **`[R-004-06]` Ranh giới `Pedestrian`/`Cyclist` & Ca mơ hồ (`E4`):** Người đang ngồi/lái xe hai bánh $\rightarrow$ `Cyclist` (1 hộp bao cả người và xe); người đi bộ hoặc dắt xe bằng chân trên mặt đường $\rightarrow$ `Pedestrian` (nhầm giữa hai lớp này ghi `E4` `nang`). Ca thiếu bằng chứng phải ghi mã frame, dấu hiệu và chuyển phân xử, không sửa quy tắc bằng miệng.
 
 ## 3. Bảng mã lỗi chuẩn (`E1`–`E8`)
 | Mã | Tên lỗi | Tiêu chí nhận ra nhanh | Mức mặc định |
