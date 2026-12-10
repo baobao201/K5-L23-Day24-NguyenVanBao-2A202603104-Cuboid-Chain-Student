@@ -4,12 +4,12 @@
 
 | Ca | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Việc cần kiểm thêm hoặc hành động kế tiếp |
 | --- | --- | --- | --- |
-| Ảnh bãi xe · Hướng đầu | | | |
-| Sơ đồ · Đáy hộp | | | |
-| Sơ đồ · Kích thước và tâm | | | |
-| Ảnh Hội An | | | |
-| Lô A | | | |
-| Lô B | | | |
-| Lô C | | | |
+| Ảnh bãi xe · Hướng đầu | Lỗi `E1` (hộp quay ngược đầu, mức nặng): giữ nguyên tâm và kích thước nếu còn khớp, chỉ xoay mũi tên hướng đầu về phía đầu xe. | Ở xe SUV đen trong bãi xe, cụm đèn hậu đỏ và cửa cốp lộ rõ ở bên phải (hướng ra đường) nên đó là đuôi xe; ngược lại xe van xanh sát trái lộ đèn pha và kính lái phía trước. | Đối chiếu lại bằng ảnh camera và kéo chấm xanh ngoài hộp ở góc nhìn Top (CVAT) trước khi lưu. |
+| Sơ đồ · Đáy hộp | Lỗi `E2` (hộp lơ lửng, mức chính): hạ toàn bộ cả hộp xuống để đáy chạm mặt đường, không kéo riêng cạnh đáy. | Ảnh bãi xe cho thấy lốp chạm mặt nền gạch; sơ đồ góc nhìn Side cho thấy hộp sai giữ đúng chiều cao nhưng có khe hở rõ dưới đáy. Kéo riêng cạnh đáy sẽ làm sai (tăng) chiều cao hộp. | Kéo trong lòng hộp (tránh các chấm đỏ ở góc) tại góc nhìn Side trong CVAT và kiểm tra đáy chạm hàng điểm nền LiDAR (`|z_day - z_ground| <= 0,3 m`). |
+| Sơ đồ · Kích thước và tâm | Hộp giữa mắc lỗi `E3` (quá nhỏ, cắt thân xe dù tâm đúng → cần nới cạnh). Hộp phải mắc lỗi `E7` (lệch tâm, giữ đúng kích thước nhưng dịch khỏi thân xe → cần dời nguyên khung về tâm vật). | Đối chiếu cạnh hộp và tâm với thân xe ở góc Top; trên ảnh bãi xe thật, phần thân trước xe đen bị xe van xanh che một phần nên dễ ước lượng thiếu chiều dài hoặc lệch tâm. | Dùng thêm cụm điểm LiDAR và các góc nhìn khác để kiểm phần bị che; khi nới cạnh ở góc Front (kéo chấm đỏ ở góc), rà lại cả hai mép vì tâm hộp sẽ dịch theo. |
+| Ảnh Hội An | Gán nhãn `Pedestrian` (người đi bộ) cho người áo tím đang cầm tay lái xe đạp chở hàng. | Người áo tím đứng cạnh xe đạp, cả hai chân đặt trên mặt đường, tay cầm tay lái để dắt xe (không ngồi trên yên điều khiển xe đang chạy như người đi xe máy bên phải — người đó mới là `Cyclist`). | Nếu ở tình huống khác phần chân/tư thế bị che khuất không đủ bằng chứng thì ghi "chờ kiểm thêm" và cần thêm góc camera phía trước hoặc bên hông còn lại (hoặc frame kế cận) để xác nhận có ngồi trên yên hay không. |
+| Lô A | **Release (Giao lô)**. | Đủ hạn ngạch 60 cuboid, 0 lỗi nặng trong mẫu, 3/60 = 5% lỗi chính (đạt ngưỡng `<= 5%`), đã quét đủ frame, không phát hiện `E5` và không còn ca chờ phân xử. | Khóa bộ snapshot v1, lưu memo quyết định (`decision.md` / `qc5.pdf`) có người ký; lưu ý khoảng tin cậy Wilson 95% của 3/60 là ~1,7%–13,7%. |
+| Lô B | **Rework (Sửa và kiểm lại)**. | Tuy mẫu 60 hộp có 3/60 lỗi chính và không có lỗi nặng, lượt quét frame xác minh 1 người ở 22 m chưa có hộp (`E5` ở `<= 30 m` là lỗi nặng → buộc Rework theo quy tắc QC5). | Ghi mã frame và vị trí thiếu hộp vào `qc5-frames.csv`, trả lô để bổ sung hộp thiếu, rà các frame tương tự rồi chạy lại QC5. |
+| Lô C | **Hold (Chờ kiểm thêm)**. | Mẫu 60 hộp có 3/60 lỗi chính và chưa có căn cứ Rework khác, nhưng còn 1 vật nghi bỏ sót (`E5`) mà ảnh hiện tại chưa đủ để xác minh. | Ghi mã frame và vị trí nghi thiếu vào `qc5-frames.csv`, thu thập thêm góc camera hoặc kiểm tra cụm điểm LiDAR để xác nhận vật thuộc phạm vi gán (`<= 50 m`) rồi mới quyết định Release hay Rework. |
 
-Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: Cần lưu ý không nhầm người dắt xe đạp (chân chạm đất) thành `Cyclist`; một lỗi `E5` nặng ở `<= 30 m` tìm thấy khi quét frame ngoài mẫu 60 hộp vẫn buộc phải `Rework`; và khi nới cạnh ở góc Front trong CVAT cần kiểm lại cả hai mép vì tâm hộp dịch theo.
