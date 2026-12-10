@@ -43,6 +43,7 @@
 ### Bàn giao vòng 1 của BAO
 
 - **L1 gửi KIEN kiểm K1.** Đã dựng Task `29`, tạo `snapshots/r0_L1.csv` (trạng thái trống 0 hộp) và xuất `snapshots/r1_L1_T.csv` (**71 hộp** trên 6 frame, chế độ Shape). Sẵn sàng cho `KIEN` kiểm K1 của `L1`.
+- **Mốc cải thiện V1 → V2 của BAO (chốt trước Vòng 2).** Trên `snapshots/r1_L1_T.csv`, có `70` hộp trong `50 m` với **`7` cờ `checks.py`** (`1,00` cờ / 10 hộp: `2 E2`, `3 E3`, `1 E1`, `1 E6`) và **`7/69` hộp đo được `ground_z` lệch đáy `> 0,20 m`** (`1,01` / 10 hộp đo được). `BAO` chốt mục tiêu Vòng 2 trên `r2_L1_T.csv` giảm số cờ `checks.py` về **`0,00` cờ / 10 hộp** (và lệch đáy `> 0,20 m` về **`0,00` / 10 hộp**) theo đúng cùng định nghĩa đo: căn đáy sát nền ở view Side, nới kích thước khớp Bảng 4.3, kiểm ảnh camera trước/sau và chạy Cổng QC `checks.py` trước khi lưu `r2_L1_T.csv`.
 - **L4 (K1 · BAO bàn giao DIEP).** Đã kiểm toàn bộ **70 hộp** trên 6 frame của `snapshots/r1_L4_T.csv` bằng ảnh camera (`cam01..cam09`) đối chiếu LiDAR BEV và ghi **17 phát hiện** (`da_sua=khong`) vào `ket-qua/audit_log_r1.csv`:
   - `5 × E1` (`nang`, ngược đầu ~180°): `s01f13 #1499`, `s01f54 #1512`, `s01f54 #1517`, `s02f28 #1530`, `s03f14 #1563`.
   - `5 × E6` (`chinh`, hộp ma trên cây/hàng rào): `s01f54 #1511`, `s02f49 #1542`, `s03f13 #1557`, `s03f14 #1569`, `s03f14 #1575`.
@@ -71,6 +72,7 @@ KHANH đã đối chiếu 5 ca trên bản K1, lưu 3 sửa đổi trên task 47
 | `s05f34 #5339` | Giữ Truck. Cam05/cam09 cho thấy cabin và thùng hàng có gân, phủ bạt. Hộp chứa 688 điểm. |
 
 Đối chiếu toàn bộ bản ghi trên máy chủ với K1 cho thấy chỉ ba ID đầu trong bảng thay đổi. Hai đề xuất cuối vẫn có ghi chú phản hồi trong nhật ký để BAO đối chiếu. Khi chốt báo cáo, cần phân xử hai dòng này vì `audit_report.py` đếm cả các dòng có `da_sua=khong`.
+- **Phân xử của BAO cho 2 ca giữ lại ở `L3 K2`:** đồng ý kết luận đối chiếu ảnh camera của `KHANH` (`cam06` xác nhận người đứng ở `s03f21 #5320` và `cam05/cam09` xác nhận xe tải phủ bạt `s05f34 #5339`), giữ nguyên cả hai hộp trong `r1_L3_K2.csv` và đánh dấu hai đề xuất này đã chốt phương án giữ nguyên (đề nghị `KHANH` loại khỏi bảng lỗi xác nhận khi cập nhật `member_report`).
 
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
