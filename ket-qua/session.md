@@ -36,7 +36,7 @@
 ### Bàn giao vòng 1 của DIEP
 
 - **L4 gửi BAO kiểm K1.** Đã áp sửa trên CVAT Task `23` và xuất `snapshots/r1_L4_T.csv` (**70 hộp** trên 6 frame, **0 cờ `checks.py`**; đã xóa 119 hộp ma `E6` từ `r0_L4.csv`, hạ đáy 26 hộp sát chuẩn Gold `≤ 0,20 m`, bật `occluded=1` cho 10 hộp, đổi lớp `s03f14 #1573` từ `Car` sang `Truck`). Sẵn sàng cho `BAO` kiểm K1 của `L4`.
-- **L3 (K1 · DIEP bàn giao KHANH).** Đã kiểm `snapshots/r1_L3_T.csv` và phân xử ca `s05f34 #5302` (`Car`): trên `cam07/cam08` + BEV, cụm 93 điểm thẳng hàng liên tục với dải hàng rào dọc `x = -24 m` (`y = 2..18 m`), không phải thân xe → đã ghi 1 phát hiện `E6` (`da_sua=khong`) vào `ket-qua/audit_log_r1.csv`. Nhờ `KHANH` áp sửa trên CVAT local, cập nhật `da_sua=co` và xuất `snapshots/r1_L3_K1.csv`.
+- **L3 gửi BAO kiểm K2.** DIEP xác định 93 điểm trong hộp Car `s05f34 #5302` thuộc dải hàng rào dọc `x = -24 m` trên cam07/cam08 và BEV. KHANH đã xóa hộp này trên task 47, job 46 và ghi `da_sua=co` cho phát hiện E6. Bản lưu `snapshots/r1_L3_K1.csv` có 99 hộp trên 6 frame. Đối chiếu với bản tác giả cho thấy thay đổi duy nhất là hộp 5302. Khi chạy cùng phiên bản `checks.py`, cả bản tác giả và bản K1 đều có một cờ E7 (`R_CENTER_OFFSET`) ở `s03f21 #5212`. BAO kiểm lại tâm hộp này ở lượt K2.
 - **L2 (K2 · DIEP bàn giao KIEN).** Đã kiểm lượt 3 trên `snapshots/r1_L2_K1.csv` (65 hộp) và ghi 2 phát hiện vào `ket-qua/audit_log_r1.csv` (`s01f10 #p11` `E6 chinh`, `s01f34 #p4` `E1 nang`, hiện để `da_sua=khong`). Nhờ `KIEN` áp sửa trên CVAT local, cập nhật `da_sua=co` và xuất `snapshots/r1_L2_K2.csv`.
 
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)

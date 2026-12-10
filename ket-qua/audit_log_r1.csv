@@ -29,6 +29,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s05f41,p12,Car,KIEN,KHANH,2,E6,chinh,co,PL,cam01: gốc cây và cành cây trong hộp Car (R-004-04). Đã áp dụng sửa và xuất r1_L2_K1.csv.
 1,L2,s05f41,p6,Car,KIEN,KHANH,2,E8,nhe,co,PL,"cam03: xe đen gần che thân xe ở xa, phần trên lộ phía sau (R-004-05). Đã áp dụng sửa và xuất r1_L2_K1.csv."
 1,L2,s03f28,,Bus,KIEN,KHANH,2,E5,nang,co,PL,cam01/cam03/cam07: xe buýt đỏ cạnh nhà chờ. cam03 có điểm trên thân xe trong khoảng y=-15 đến -25 m. Bảy hộp trong bản nhận gồm 5 Car và 2 Cyclist. (R-004-04). Đã thêm hộp Bus p8 và xuất r1_L2_K1.csv.
-1,L3,s05f34,5302,Car,KHANH,DIEP,2,E6,chinh,khong,T,"cam07/cam08 + BEV: phân xử ca KHANH bàn giao — cụm 93 điểm thẳng hàng liên tục với dải hàng rào dọc x=-24 m (y=2..18 m), không có thân xe, cần xóa E6 (R-004-04)."
+1,L3,s05f34,5302,Car,KHANH,DIEP,2,E6,chinh,co,T,"cam07/cam08 + BEV: cụm 93 điểm thẳng hàng liên tục với dải hàng rào dọc x=-24 m (y=2..18 m). KHANH đã xóa hộp 5302 trên task 47 theo phân xử của DIEP (R-004-04) và kiểm lại bản lưu r1_L3_K1.csv."
 1,L2,s01f10,p11,Cyclist,KIEN,DIEP,3,E6,chinh,khong,PL,"cam09: không thấy vật thật trong hộp, nghi hộp ma (R-004-04)."
 1,L2,s01f34,p4,Cyclist,KIEN,DIEP,3,E1,nang,khong,PL,"cam01: người lái xe hai bánh quay đầu ngược chiều mũi tên hộp, cần xoay yaw 180 độ (R-004-01)."
