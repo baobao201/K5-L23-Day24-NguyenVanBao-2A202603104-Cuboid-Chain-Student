@@ -29,7 +29,7 @@
 ### Bàn giao vòng 1 của KHANH
 
 - **L3 gửi DIEP kiểm K1.** Snapshot `snapshots/r1_L3_T.csv` có 100 hộp trên 6 frame, gồm 77 ID từ r0 và 23 ID mới. Ở frame `s05f34`, hộp Car `5302` có 93 điểm tạo một cạnh dài gần 4 m. Xe đỏ che đường nhìn ở cam07 và cam08. KHANH giữ cờ `occluded=1` và chuyển DIEP phân xử cạnh này thuộc thân xe hay hàng rào.
-- **L2 chờ lưu trên CVAT của KIEN.** KHANH đã rà 81 hộp trong `snapshots/r1_L2_T.csv` ở commit `3b26958`. Nhật ký `audit_log_r1.csv` ghi 30 phát hiện ở lượt K1, gồm 17 E6, 11 E8, một E1 và một E5. Cả 30 dòng đang ghi `da_sua=khong`. Ở `s03f28`, cam01, cam03 và cam07 đều thấy xe buýt đỏ sát nhà chờ, cách LiDAR khoảng 21,6 m. Dòng E5 để trống `box_id` vì xe chưa có hộp trong bản nhận. Khi truy cập được task L2 của KIEN, KHANH sẽ đối chiếu các ID, cập nhật từng dòng đã sửa và xuất `r1_L2_K1.csv`.
+- **L2 đã lưu K1 gửi DIEP kiểm K2.** `KIEN` đã áp dụng đủ 30 phát hiện của `KHANH` từ `r1_L2_T.csv` (xóa 17 `E6`, bật `occluded=1` cho 11 `E8`, đảo hướng `E1` ở `s03f28 #p3`, thêm `Bus p8` cho `E5` ở `s03f28` tại khoảng cách ~21,7 m khớp `cam03` và đám mây điểm LiDAR), cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L2_K1.csv` (**65 hộp**, 0 cờ `checks.py`). Sẵn sàng cho `DIEP` kiểm K2 của `L2`.
 
 - **Mốc so sánh đáy hộp của KHANH.** Trên `snapshots/r1_L3_T.csv`, 92/100 hộp có đủ điểm để ước lượng mặt đường bằng `ground_z`. Trong số đó, 9 hộp lệch đáy quá 0,20 m, tương đương 0,98 hộp trên 10 hộp đo được. Đây là ngưỡng của vòng 2. KHANH đề xuất mục tiêu 0/10 theo cùng cách đo và sẽ kiểm 8 hộp thiếu ước lượng nền bằng góc nhìn Side/Front.
 
