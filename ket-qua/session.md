@@ -40,6 +40,18 @@
 - **L2 (K2 · DIEP bàn giao KIEN).** Đã kiểm lượt 3 trên `snapshots/r1_L2_K1.csv` (65 hộp) và ghi 2 phát hiện vào `ket-qua/audit_log_r1.csv` (`s01f10 #p11` `E6 chinh`, `s01f34 #p4` `E1 nang`, hiện để `da_sua=khong`). Nhờ `KIEN` áp sửa trên CVAT local, cập nhật `da_sua=co` và xuất `snapshots/r1_L2_K2.csv`.
 - **Mốc cải thiện đáy hộp V1 → V2 của DIEP (chốt trước Vòng 2).** Trên `snapshots/r1_L4_T.csv`, có `62/70` hộp đo được mặt đường bằng `ground_z` (`0/62` hộp lệch `> 0,20 m`, `5/62` hộp lệch `> 0,15 m` và **`13/62` hộp lệch `> 0,10 m`**, tương đương **`2,10` hộp / 10 hộp đo được**). `DIEP` chốt mục tiêu Vòng 2 đưa số hộp lệch đáy `> 0,10 m` trên `r2_L4_T.csv` về **`0,0` / 10 hộp** theo đúng cùng định nghĩa và cơ sở đo (hạ đáy sát nền ở view Side + chạy Cổng QC `checks.py` + kiểm mắt 8 hộp thiếu `ground_z`).
 
+### Bàn giao vòng 1 của BAO
+
+- **L1 gửi KIEN kiểm K1.** Đã dựng Task `29`, tạo `snapshots/r0_L1.csv` (trạng thái trống 0 hộp) và xuất `snapshots/r1_L1_T.csv` (**71 hộp** trên 6 frame, chế độ Shape). Sẵn sàng cho `KIEN` kiểm K1 của `L1`.
+- **L4 (K1 · BAO bàn giao DIEP).** Đã kiểm toàn bộ **70 hộp** trên 6 frame của `snapshots/r1_L4_T.csv` bằng ảnh camera (`cam01..cam09`) đối chiếu LiDAR BEV và ghi **17 phát hiện** (`da_sua=khong`) vào `ket-qua/audit_log_r1.csv`:
+  - `5 × E1` (`nang`, ngược đầu ~180°): `s01f13 #1499`, `s01f54 #1512`, `s01f54 #1517`, `s02f28 #1530`, `s03f14 #1563`.
+  - `5 × E6` (`chinh`, hộp ma trên cây/hàng rào): `s01f54 #1511`, `s02f49 #1542`, `s03f13 #1557`, `s03f14 #1569`, `s03f14 #1575`.
+  - `1 × E4` (`chinh`, sai lớp `Car → Truck`): `s03f13 #1555`.
+  - `3 × E8` (`nhe`, thiếu `occluded=1`): `s01f13 #1498`, `s01f54 #1505`, `s02f28 #1533`.
+  - `3 × E5` (thiếu vật): `s01f13 Bus` (~24,1 m, `nang`), `s03f13 Car` van trắng (~27,9 m, `nang`), `s03f14 Car` van trắng (~31,9 m, `chinh`).
+  - Nhờ `DIEP` áp sửa trên CVAT Task `23`, cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L4_K1.csv` để chuyển `KIEN` kiểm K2.
+- **L3 (K2 · BAO chờ KHANH).** `BAO` đang chờ `KHANH` áp sửa ca phân xử của `DIEP` và xuất `snapshots/r1_L3_K1.csv` để kiểm tiếp lượt 3 (`K2` của `L3`).
+
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
 | Phần việc | Frames (giữ nguyên Vòng 1) | Tác giả (`T`) | Kiểm 1 (`K1`) | Kiểm 2 (`K2`) |
