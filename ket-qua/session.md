@@ -50,7 +50,7 @@
   - `3 × E8` (`nhe`, thiếu `occluded=1`): `s01f13 #1498`, `s01f54 #1505`, `s02f28 #1533`.
   - `3 × E5` (thiếu vật): `s01f13 Bus` (~24,1 m, `nang`), `s03f13 Car` van trắng (~27,9 m, `nang`), `s03f14 Car` van trắng (~31,9 m, `chinh`).
   - Nhờ `DIEP` áp sửa trên CVAT Task `23`, cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L4_K1.csv` để chuyển `KIEN` kiểm K2.
-- **L3 (K2 · BAO chờ KHANH).** `BAO` đang chờ `KHANH` áp sửa ca phân xử của `DIEP` và xuất `snapshots/r1_L3_K1.csv` để kiểm tiếp lượt 3 (`K2` của `L3`).
+- **L3 sẵn sàng cho BAO kiểm K2.** KHANH đã lưu sửa trên task 47 và push [bản K1 gồm 99 hộp](snapshots/r1_L3_K1.csv) ở commit `2ffbc56`.
 
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
