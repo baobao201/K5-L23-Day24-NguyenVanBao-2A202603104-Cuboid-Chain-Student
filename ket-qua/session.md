@@ -58,6 +58,20 @@
   - `1 × E7` (`chinh`, lệch tâm — khớp cờ `R_CENTER_OFFSET`): `s03f21 #5212` (`Car` lệch lên trước ~0,5 m so với thân xe, nguồn `PL`).
   - Nhờ `KHANH` áp sửa trên CVAT Task `47`, cập nhật `da_sua=co` trong `audit_log_r1.csv` và xuất `snapshots/r1_L3_K2.csv` (bản nhãn v0 của `L3`).
 
+### L3 sau lượt K2 của BAO trên máy KHANH
+
+KHANH đã đối chiếu 5 ca trên bản K1, lưu 3 sửa đổi trên task 47 và xuất [r1_L3_K2.csv](snapshots/r1_L3_K2.csv) từ phản hồi GET sau khi lưu. Sáu frame theo thứ tự trong job 46 có 8, 10, 25, 19, 26 và 10 hộp, tổng cộng 98 hộp.
+
+| Frame và ID | Kết quả đối chiếu |
+| --- | --- |
+| `s03f21 #5213` | Đã xóa hộp Car. Trên cam07/cam08, điểm của #5213 chiếu lên bồn cây và cọc sau đầu SUV. Cụm điểm của #5318 bao thân SUV. |
+| `s03f21 #5212` | Đã dịch tâm 0,50 m về sau theo trục dọc xe. Tâm XY mới là (−25,3496 m, −13,2275 m). Hộp bao 57 điểm so với 49 trước sửa. QC hết cờ E7. |
+| `s04f04 #5238` | Đã xoay hướng từ 0,0333 lên 4,7124 rad. Trên cam01/cam03, đuôi xe phía trước cùng chiều làn −y. Sau sửa, QC còn một cờ E1 ở đây. Luật PCA lấy 15 điểm trong bán kính 2,43 m và đo trục 170,6°. Ảnh chiếu cho thấy xe bị che sau #5221, điểm chỉ phủ một dải hẹp. Giữ hướng 270° theo camera. |
+| `s03f21 #5320` | Giữ Pedestrian. Cam06 cho thấy đầu, thân, hai chân của người đứng cạnh cọc đỏ. Hộp chứa 47 điểm. |
+| `s05f34 #5339` | Giữ Truck. Cam05/cam09 cho thấy cabin và thùng hàng có gân, phủ bạt. Hộp chứa 688 điểm. |
+
+Đối chiếu toàn bộ bản ghi trên máy chủ với K1 cho thấy chỉ ba ID đầu trong bảng thay đổi. Hai đề xuất cuối vẫn có ghi chú phản hồi trong nhật ký để BAO đối chiếu. Khi chốt báo cáo, cần phân xử hai dòng này vì `audit_report.py` đếm cả các dòng có `da_sua=khong`.
+
 ## 3. Lịch chuyền tay Vòng 2 (`ket-qua/schedule_r2.csv`)
 
 | Phần việc | Frames (giữ nguyên Vòng 1) | Tác giả (`T`) | Kiểm 1 (`K1`) | Kiểm 2 (`K2`) |
