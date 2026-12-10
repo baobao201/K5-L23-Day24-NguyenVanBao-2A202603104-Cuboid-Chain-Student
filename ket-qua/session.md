@@ -111,7 +111,10 @@ Codex đã chiếu lại toàn bộ 74 hộp K1 lên ảnh camera của sáu fra
 | `L3` | `s01f30 s02f53 s05f26 s05f34 s04f04 s03f21` | `KHANH` | `BAO` | `DIEP` |
 | `L4` | `s02f28 s01f54 s03f14 s02f49 s01f13 s03f13` | `DIEP` | `KIEN` | `BAO` |
 
-## 4. Ghi chú Đơn đổi yêu cầu & đổi lịch Vòng 2 (16:25)
+## 4. Ghi chú Đơn đổi yêu cầu, Vòng 2, QC 5 & Bàn giao cuối (`BAO` hoàn tất khi nhóm offline)
 
-- **Đơn đổi yêu cầu từ Coach:** `_(điền khi Coach công bố lúc 16:25)_`
-- **Thay đổi áp dụng ở Vòng 2:** giữ nguyên `T` và `frames`, đổi chỗ `K1 ↔ K2` qua `scripts/session.py --round 2`.
+- **Ghi nhận minh bạch về đóng góp & chuyển giao:** Khanh và Codex đã hoàn tất Vòng 1 tại mốc `d119df6` (`r1_L1_K1/K2`, `r1_L2_K2`, `r1_L4_K2`, `doi_chieu_id_cvat_r1.csv`, `member_report_v0.md`). Sau đó các thành viên offline, nên `BAO` (`@baobao201`) trực tiếp hoàn tất toàn bộ Vòng 2 (`r2_L{1..4}_{T,K1,K2}` nối tiếp giữ nguyên hệ ID từ `d119df6`), nghiệm thu QC 5, các báo cáo và `present.pdf`.
+- **Đơn đổi yêu cầu từ Coach:** Không công bố thay đổi ngưỡng bắt buộc ngoài `guideline_v1.md` (`DX-01`, `DX-02`, `DX-04` đã duyệt; `DX-03` ở trạng thái `cho_duyet`).
+- **Thay đổi áp dụng ở Vòng 2:** giữ nguyên `T` và `frames`, đổi chỗ `K1 ↔ K2` qua `scripts/session.py --round 2` (`schedule_r2.csv`). Hoàn thành 12 snapshot Vòng 2 qua Cổng QC `checks.py` (`0` cờ thật trên cả 4 bản chốt `r2_L{1..4}_K2.csv`, kèm `audit_log_r2.csv` `50` dòng có cột `co_bi_script_co`).
+- **Nghiệm thu QC 5:** Khóa SHA256 bộ `r2_L{1..4}_K2.csv` (`304` hộp `≤ 50 m`); lấy mẫu `64` hộp (`seed=404`, `16/lô`, `33` hộp frame khó, `6` `Truck/Bus`, `27` hộp `30–50 m`) trong `qc5.csv` và quét `4` frame chéo (`s03f35`, `s01f34`, `s01f30`, `s02f49`) trong `qc5-frames.csv`. Kết quả `0/64` lỗi (`Wilson 95% CI: 0,0–5,7%`), `0/4` frame có `E5` -> **`Release`** (`ket-qua/decision.md`).
+- **Mở Gold (`T8`):** Bộ `gold_report.md` và Slide 5 của `present.pdf` giữ đúng số liệu thật `r0 → v0 → v1` (`214,6 cuboid/giờ`, tiết kiệm `25,6%`) và chừa sẵn bảng đối chiếu Gold chờ Coach mở tại phút `200`.

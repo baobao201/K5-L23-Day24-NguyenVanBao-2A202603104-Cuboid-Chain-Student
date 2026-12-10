@@ -1,1 +1,5 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s03f35,F-01,dat,-,<=50,khong,khong,R-004-04,"6 camera + BEV 50m: 5/5 hop (#5374-#5378) khop du xe, xe hai banh va nguoi ao cam #5378 ben le duong.",KIEN,BAO,Khong co E5 bo sot trong ban kinh 50m.
+L2,s01f34,F-02,dat,-,<=50,khong,khong,R-004-04,"6 camera + BEV 50m: 6/6 hop (#5422-#5427) bao phu du xe con va xe hai banh dang luu thong; xe dap dung do khong nguoi lai tren cam07 loai dung E6.",DIEP,BAO,Khong co E5 bo sot trong ban kinh 50m.
+L3,s01f30,F-03,dat,-,<=50,khong,khong,R-004-04,"6 camera + BEV 50m: 8/8 hop (#5112-#5118, #5133) bao phu du hai chieu lan duong trong 50m.",BAO,BAO,Khong co E5 bo sot trong ban kinh 50m.
+L4,s02f49,F-04,dat,-,<=50,khong,khong,R-004-04,"6 camera + BEV 50m: 5/5 hop (#5513-#5517) du hai chieu lan va da xoay dung huong -y o #5516/#5517.",BAO,BAO,Khong co E5 bo sot trong ban kinh 50m.

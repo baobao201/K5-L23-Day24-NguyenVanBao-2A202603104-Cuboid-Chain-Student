@@ -1,1 +1,51 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s01f52,5350,Car,BAO,KHANH,2,E3,nhe,co,T,Xe o xa bi che khuat co kich thuoc nho (3.42x1.59m < chuan Car 3.80x1.70m); da noi len 3.95x1.75x1.58m.,khong
+2,L1,s02f19,5353,Car,BAO,KHANH,2,E2,nhe,co,T,Day hop con lech +0.10m so voi ground_z=-1.76m; da can sat mat duong.,khong
+2,L1,s02f19,5357,Car,BAO,KHANH,2,E3,nhe,co,T,Xe con bac co kich thuoc hoi hep (3.60x1.52m); da noi ve 3.90x1.72m khop Bang 4.3 va giu day tren nen duong that -1.56m.,khong
+2,L1,s03f00,5371,Car,BAO,KHANH,2,E2,nhe,co,T,Day hop con lech -0.12m so voi ground_z=-1.90m; da can sat mat duong.,khong
+2,L1,s04f22,5379,Car,BAO,KHANH,2,E2,nhe,co,T,Day hop con lech -0.10m so voi ground_z=-1.87m; da can sat mat duong.,khong
+2,L1,s01f52,5350,Car,BAO,KIEN,3,E2,chinh,co,K1,"Sau khi K1 noi kich thuoc, R_DAY gan co do day lech -0.31m so voi nen duong doc -1.52m; da nang day khop -1.52m.",co
+2,L1,s04f22,5388,Car,BAO,KIEN,3,E3,nhe,co,T,Chieu rong hop w=2.27m vuot dai Car Bang 4.3 (<=2.10m) va du le ben tren BEV; da thu gon ve w=2.04m.,khong
+2,L1,s04f22,5389,Car,BAO,KIEN,3,E3,nhe,co,T,Chieu rong hop w=2.24m vuot dai Car Bang 4.3 (<=2.10m) va du le ben tren BEV; da thu gon ve w=2.04m.,khong
+2,L1,s04f22,5393,Car,BAO,KIEN,3,E3,nhe,co,T,Chieu rong hop w=2.24m vuot dai Car Bang 4.3 (<=2.10m) va du le ben tren BEV; da thu gon ve w=2.04m.,khong
+2,L1,s04f22,5394,Car,BAO,KIEN,3,E3,nhe,co,T,Chieu rong hop w=2.24m vuot dai Car Bang 4.3 (<=2.10m) va du le ben tren BEV; da thu gon ve w=2.04m.,khong
+2,L1,s04f22,5395,Car,BAO,KIEN,3,E3,nhe,co,T,Chieu rong hop w=2.24m vuot dai Car Bang 4.3 (<=2.10m) va du le ben tren BEV; da thu gon ve w=2.04m.,khong
+2,L2,s01f10,5415,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.10m so voi ground_z=-1.80m; da can day sat mat duong.,khong
+2,L2,s01f10,5419,Car,KIEN,DIEP,2,E3,nhe,co,PL,Hop Car ngan (l=3.59m < 3.80m Bang 4.3); da noi chieu dai ve 3.85m khop cum diem BEV.,khong
+2,L2,s01f34,5422,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.10m so voi ground_z=-1.77m; da can day sat mat duong.,khong
+2,L2,s01f34,5425,Cyclist,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.12m so voi ground_z=-1.34m; da can day sat mat duong.,khong
+2,L2,s01f46,5433,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech -0.10m so voi ground_z=-1.94m; da can day sat mat duong.,khong
+2,L2,s01f46,5442,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.10m so voi ground_z=-1.75m; da can day sat mat duong.,khong
+2,L2,s04f25,5451,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.11m so voi ground_z=-2.05m; da can day sat mat duong.,khong
+2,L2,s04f25,5462,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.13m so voi ground_z=-1.34m; da can day sat mat duong.,khong
+2,L2,s04f25,5467,Car,KIEN,DIEP,2,E3,nhe,co,PL,Hop Car ngan (l=3.70m < 3.80m Bang 4.3); da noi chieu dai ve 3.85m khop cum diem BEV.,khong
+2,L2,s04f25,5468,Pedestrian,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech -0.14m so voi ground_z=-1.35m; da can day sat mat duong.,khong
+2,L2,s05f41,5472,Car,KIEN,DIEP,2,E2,nhe,co,T,Day hop con lech +0.10m so voi ground_z=-1.65m; da can day sat mat duong.,khong
+2,L2,s05f41,5475,Car,KIEN,DIEP,2,E3,nhe,co,PL,Hop Car ngan (l=3.37m < 3.80m Bang 4.3); da noi chieu dai ve 3.85m khop cum diem BEV.,khong
+2,L2,s01f10,5414,Car,KIEN,KHANH,3,E2,nhe,co,T,Can sat them day hop (lech +0.09m) ve ground_z=-1.76m.,khong
+2,L2,s01f46,5438,Pedestrian,KIEN,KHANH,3,E3,nhe,co,PL,Chieu dai Pedestrian l=0.93m vuot tran 0.90m Bang 4.3; da thu gon ve 0.85m khop cum diem.,khong
+2,L2,s01f46,5439,Cyclist,KIEN,KHANH,3,E2,nhe,co,T,Can sat them day hop (lech +0.09m) ve ground_z=-1.25m.,khong
+2,L2,s04f25,5468,Pedestrian,KIEN,KHANH,3,E3,nhe,co,PL,Chieu dai Pedestrian l=0.90m vuot tran 0.90m Bang 4.3; da thu gon ve 0.85m khop cum diem.,khong
+2,L3,s01f30,5113,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.14m so voi ground_z=-1.79m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s01f30,5115,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.14m so voi ground_z=-1.76m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s03f21,5193,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.10m so voi ground_z=-1.63m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s03f21,5197,Cyclist,KHANH,BAO,2,E2,nhe,co,T,Day hop lech -0.14m so voi ground_z=-2.46m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s03f21,5212,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.10m so voi ground_z=-1.30m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s04f04,5219,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.11m so voi ground_z=-1.80m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s04f04,5223,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.13m so voi ground_z=-1.73m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s04f04,5238,Car,KHANH,BAO,2,E2,nhe,co,PL,Day hop lech +0.13m so voi ground_z=-1.89m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s05f26,5244,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.15m so voi ground_z=-1.71m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s05f26,5246,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.14m so voi ground_z=-2.13m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s05f26,5247,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.14m so voi ground_z=-2.36m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s05f26,5252,Car,KHANH,BAO,2,E2,nhe,co,T,Day hop lech +0.12m so voi ground_z=-1.75m; da can sat mat duong (#5238 giu yaw 270° theo cam01/cam03).,khong
+2,L3,s04f04,5220,Car,KHANH,DIEP,3,E2,nhe,co,T,Can sat not do lech day +0.09m ve ground_z=-2.02m.,khong
+2,L3,s05f26,5257,Cyclist,KHANH,DIEP,3,E2,nhe,co,T,Can sat not do lech day +0.15m ve ground_z=-1.27m.,khong
+2,L3,s05f26,5260,Cyclist,KHANH,DIEP,3,E2,nhe,co,T,Can sat not do lech day +0.11m ve ground_z=-2.34m.,khong
+2,L3,s05f34,5279,Car,KHANH,DIEP,3,E2,nhe,co,T,Can sat not do lech day +0.10m ve ground_z=-1.61m.,khong
+2,L3,s05f34,5280,Car,KHANH,DIEP,3,E2,nhe,co,T,Can sat not do lech day +0.10m ve ground_z=-1.64m.,khong
+2,L4,s01f13,5478,Car,DIEP,KIEN,2,E2,nhe,co,PL,Day hop con lech +0.10m so voi ground_z=-1.75m; da can sat mat duong (giu nguyen #5530 khong theo ground_z ao tuong rao).,khong
+2,L4,s03f13,5524,Car,DIEP,KIEN,2,E2,nhe,co,PL,Day hop con lech +0.10m so voi ground_z=-1.65m; da can sat mat duong (giu nguyen #5530 khong theo ground_z ao tuong rao).,khong
+2,L4,s03f13,5525,Car,DIEP,KIEN,2,E2,nhe,co,PL,Day hop con lech -0.10m so voi ground_z=-2.23m; da can sat mat duong (giu nguyen #5530 khong theo ground_z ao tuong rao).,khong
+2,L4,s01f54,5487,Car,DIEP,BAO,3,E2,nhe,co,T,Can sat not do lech day +0.08m ve ground_z=-1.80m.,khong
+2,L4,s03f13,5519,Car,DIEP,BAO,3,E3,nhe,co,PL,Chieu cao h=1.36m thap hon nguong 1.40m Bang 4.3; da nang ve 1.42m giu day sat -2.08m.,khong
+2,L4,s03f13,5521,Car,DIEP,BAO,3,E3,nhe,co,PL,Hop Car ngan l=3.57m (<3.80m Bang 4.3); da noi ve 3.85m va can day ve -1.77m.,khong

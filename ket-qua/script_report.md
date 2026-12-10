@@ -2,8 +2,8 @@
 
 - **Nhóm:** `004` (`BAO`, `KIEN`, `KHANH`, `DIEP`)
 - **Script:** `ket-qua/checks.py`
-- **Nguồn đo Vòng 1:** Sơ bộ trên **7/8 snapshot trước kiểm hiện có** (`r1_L1_T.csv`, `r1_L2_T.csv`, `r1_L2_K1.csv`, `r1_L3_T.csv`, `r1_L3_K1.csv`, `r1_L4_T.csv`, `r1_L4_K1.csv`) so với `ket-qua/audit_log_r1.csv` *(chỉ còn thiếu `r1_L1_K1.csv` từ `KIEN`; sẽ chạy lại `scripts/script_eval.py --round 1 --out ket-qua/script_eval_r1.json` ngay khi đủ 8/8 file)*.
-- **Nguồn đo Vòng 2:** `ket-qua/script_eval_r2.json` *(chạy khi hoàn tất Vòng 2)*.
+- **Nguồn đo Vòng 1 (đủ 8/8 snapshot trên mốc `d119df6`):** `ket-qua/script_eval_r1.json` (`ket-qua/flags_eval_r1.csv`), chạy qua `scripts/script_eval.py --round 1 --schedule ket-qua/schedule.csv` đối chiếu với `ket-qua/audit_log_r1.csv`.
+- **Nguồn đo Vòng 2 (đủ 8/8 snapshot):** `ket-qua/script_eval_r2.json` (`ket-qua/flags_eval_r2.csv`), chạy qua `scripts/script_eval.py --round 2 --schedule ket-qua/schedule_r2.csv` đối chiếu với `ket-qua/audit_log_r2.csv`.
 
 ---
 
@@ -25,39 +25,39 @@
 
 > Quy ước báo cáo: luôn ghi kèm **tử số / mẫu số**. Khi mẫu số bằng `0`, giữ giá trị `null` và giải thích rõ nguyên nhân.
 
-| Chỉ số | Vòng 1 *(sơ bộ 7/8 snapshot)* | Vòng 2 (`script_eval_r2.json`) | Ghi chú |
+| Chỉ số | Vòng 1 (`script_eval_r1.json`, 8/8) | Vòng 2 (`script_eval_r2.json`, 8/8) | Ghi chú |
 |---|---:|---:|---|
-| Snapshot đã chạy | `7/8` (thiếu `r1_L1_K1.csv`) | `_(chờ V2)_` | `r1_L1_T`, `r1_L2_T/K1`, `r1_L3_T/K1`, `r1_L4_T/K1` |
-| Audit so được (`audit_so_duoc`) | `51` | `_(chờ V2)_` | `55` dòng audit R1 trừ `4` dòng `E5` chưa có `box_id` |
-| Audit ngoài mẫu (`audit_ngoai_mau`) | `E5: 4` | `_(chờ V2)_` | `4` dòng `E5` (1 ở `L2`, 3 ở `L4`) không có hộp trong snapshot trước sửa |
-| Tổng số cờ (`co`) | `12` | `_(chờ V2)_` | `7` cờ ở `L1_T`, `2` ở `L2_T`, `1` ở `L3_T`, `1` ở `L3_K1`, `1` ở `L4_K1` |
-| Số cờ khớp audit (`khop`) | `2` | `_(chờ V2)_` | `s05f41/p8` (`E6`, `R_GHOST_GROUND`) và `s03f21/5212` (`E7`, `R_CENTER_OFFSET`) |
-| **Recall** (`khop / audit_so_duoc`) | `2/51 = 0,039` | `_(chờ V2)_` | Đa số lỗi audit V1 là `E6` trên bụi cây dày (`26` ca) và `E8` che khuất (`14` ca) |
-| **Precision tối thiểu** (`khop / co`) | `2/12 = 0,167` | `_(chờ V2)_` | Chưa tính `7` cờ ở `r1_L1_T.csv` vì `L1` chưa có nhật ký K1 |
+| Snapshot đã chạy | `8/8` (`r1_L{1..4}_{T,K1}.csv`) | `8/8` (`r2_L{1..4}_{T,K1}.csv`) | Đủ toàn bộ snapshot trước kiểm K1/K2 của cả 4 lô |
+| Audit so được (`audit_so_duoc`) | `82` | `50` | R1: `92` dòng audit trừ `10` dòng `E5` chưa có `box_id`; R2: `50/50` có `box_id` |
+| Audit ngoài mẫu (`audit_ngoai_mau`) | `E5: 10` | `{}` (`0`) | R1 có `10` ca thiếu vật (`E5`: `6` ở `L1`, `1` ở `L2`, `3` ở `L4`); R2 không bỏ sót `E5` mới |
+| Tổng số cờ (`co`) | `15` | `11` | Giảm từ `15` xuống `11` ở R2; đa số cờ R2 là nhiễu PCA/cây/tường tái diễn |
+| Số cờ khớp audit (`khop`) | `4` | `1` | R1 khớp `s02f19/4718`, `s03f35/4732`, `s05f41/p8`, `s03f21/5212`; R2 khớp `s01f52/5350` (`E2`) |
+| **Recall** (`khop / audit_so_duoc`) | `4/82 = 0,049` | `1/50 = 0,020` | R1 đa số là `E8` che khuất (`36`) & `E6` bụi cây (`28`); R2 toàn bộ là tinh chỉnh `0,08–0,15 m` & size chặt |
+| **Precision tối thiểu** (`khop / co`) | `4/15 = 0,267` | `1/11 = 0,091` | R1 phát hiện đúng 2 `E3`, 1 `E6`, 1 `E7`; R2 bắt đúng `#5350` (`E2` `-0,31 m`) |
 
-### 2.1 Chi tiết theo mã lỗi (Vòng 1 · sơ bộ 7/8 snapshot)
+### 2.1 Chi tiết theo mã lỗi (Vòng 1 vs Vòng 2)
 
-| Mã lỗi | Audit (`audit`) | Số cờ (`co`) | Khớp (`khop`) | Recall (`khop/audit`) | Precision tối thiểu (`khop/co`) | Giải thích nếu `null` / ghi chú |
-|---|---:|---:|---:|---:|---:|---|
-| `E1` | `8` | `1` | `0` | `0/8 = 0,000` | `0/1 = 0,000` | `7/8` lỗi `E1` là ngược đầu `~180°` (PCA bất biến theo $\pi$); `1` ca `90°` bị che khuất (`occluded=1`) |
-| `E2` | `0` | `3` | `0` | `null` (`0/0`) | `0/3 = 0,000` | Recall là `null` vì `audit_log_r1.csv` chưa ghi dòng `E2` nào trong 7 snapshot đã đo |
-| `E3` | `0` | `3` | `0` | `null` (`0/0`) | `0/3 = 0,000` | Recall là `null` vì chưa có dòng `E3` trong audit R1 (`3` cờ `E3` đều ở `r1_L1_T.csv` chờ K1) |
-| `E4` | `2` | `0` | `0` | `0/2 = 0,000` | `null` (`0/0`) | Precision là `null` vì script chưa có luật phân biệt lớp hình học (`Car/Truck`, `Truck/Bus`) |
-| `E6` | `26` | `2` | `1` | `1/26 = 0,038` | `1/2 = 0,500` | `25` ca `E6` còn lại là hộp ma ôm bụi cây/tường rào có `>= 5` điểm và `>= 15%` điểm cao hơn nền `0,25 m` |
-| `E7` | `1` | `3` | `1` | `1/1 = 1,000` | `1/3 = 0,333` | Bắt trúng `1/1` ca `E7` trong audit (`s03f21 #5212` ở cả `L3_T` và `L3_K1`) |
-| `E8` | `14` | `0` | `0` | `0/14 = 0,000` | `null` (`0/0`) | Precision là `null` vì nhận biết che khuất cần camera, không nằm trong phạm vi 7 luật LiDAR |
+| Mã lỗi | R1 Audit | R1 Cờ | R1 Khớp | R1 Recall | R1 Prec.TT | R2 Audit | R2 Cờ | R2 Khớp | R2 Recall | R2 Prec.TT | Giải thích nếu `null` / nhận xét |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `E1` | `12` | `2` | `0` | `0/12 = 0,000` | `0/2 = 0,000` | `0` | `4` | `0` | `null` (`0/0`) | `0/4 = 0,000` | R1: `11/12` lỗi `E1` là ngược `~180°` (PCA bất biến theo $\pi$); R2 hết `E1` thật, `4` cờ là nhiễu PCA (`#5350`, `#5238`) |
+| `E2` | `0` | `4` | `0` | `null` (`0/0`) | `0/4 = 0,000` | `36` | `5` | `1` | `1/36 = 0,028` | `1/5 = 0,200` | R1: `R_DAY` bắt nhầm tán cây (`#4690`) và tường (`#1581`); R2 `35/36` ca `E2` lệch `< 0,30 m`, bắt trúng `#5350` (`-0,31 m`) |
+| `E3` | `2` | `3` | `2` | `2/2 = 1,000` | `2/3 = 0,667` | `14` | `0` | `0` | `0/14 = 0,000` | `null` (`0/0`) | R1 bắt đúng `2/2` ca (`#4718`, `#4732`), ca thứ 3 là `#4719` xóa dạng `E6`; R2 các ca `E3` đều nằm trong dải slack `±15%` |
+| `E4` | `3` | `0` | `0` | `0/3 = 0,000` | `null` (`0/0`) | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | Script không có luật phân lớp hình học; R2 không còn lỗi `E4` |
+| `E6` | `28` | `3` | `1` | `1/28 = 0,036` | `1/3 = 0,333` | `0` | `2` | `0` | `null` (`0/0`) | `0/2 = 0,000` | R1 bắt đúng `s05f41/p8`, `2` cờ còn lại là `#4690`; R2 còn `2` cờ `#5357` (nhiễu tán cây) |
+| `E7` | `1` | `3` | `1` | `1/1 = 1,000` | `1/3 = 0,333` | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | R1 bắt đúng `s03f21 #5212`; R2 không còn cờ `R_CENTER_OFFSET` |
+| `E8` | `36` | `0` | `0` | `0/36 = 0,000` | `null` (`0/0`) | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | Che khuất cần kiểm đa camera; không xuất hiện cờ LiDAR |
 
-### 2.2 Chi tiết theo từng luật (Vòng 1 · sơ bộ 7/8 snapshot)
+### 2.2 Chi tiết theo từng luật (Vòng 1 vs Vòng 2)
 
-| Mã luật | Số cờ (`co`) | Khớp (`khop`) | Precision tối thiểu (`khop/co`) | Nhận xét hiệu quả |
-|---|---:|---:|---:|---|
-| `R_DAY` | `3` | `0` | `0/3 = 0,000` | Dễ bị kéo `ground_z` ảo khi cạnh hộp có hàng rào/bụi cây cao (`s03f13/1581`, `s02f19/4690`) |
-| `R_SIZE` | `3` | `0` | `0/3 = 0,000` | Nhạy ở ngưỡng dưới cho xe cỡ nhỏ / `Cyclist` (`3` cờ trên `r1_L1_T.csv`, chờ K1 kiểm) |
-| `R_PTS` | `0` | `0` | `null` (`0/0`) | Precision `null` (`0` cờ): cả 4 phần việc không có hộp `< 5` điểm trong `50 m` |
-| `R_OVERLAP` | `0` | `0` | `null` (`0/0`) | Precision `null` (`0` cờ): pre-label & tác giả đã lọc hết cặp trùng `BEV-IoU > 0,30` (xem ca tự tạo ở Mục 3.1) |
-| `R_YAW_ALIGN` | `1` | `0` | `0/1 = 0,000` | Chỉ hiệu quả khi cụm điểm đủ rộng 2 cạnh; dễ cờ nhầm khi xe bị che chỉ còn `15–28` điểm 1 góc |
-| `R_GHOST_GROUND` | `2` | `1` | `1/2 = 0,500` | Bắt đúng hộp ma sát mặt đất (`s05f41/p8`); các hộp ma ôm bụi cây cao cần kiểm camera |
-| `R_CENTER_OFFSET` | `3` | `1` | `1/3 = 0,333` | Bắt được ca lệch tâm thật (`s03f21/5212`, `khop=1` ở `L3_K1`, trùng ở `L3_T` nên chỉ khớp 1 dòng audit K2) |
+| Mã luật | R1 Cờ | R1 Khớp | R1 Prec.TT | R2 Cờ | R2 Khớp | R2 Prec.TT | Nhận xét hiệu quả |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `R_DAY` | `4` | `0` | `0/4 = 0,000` | `5` | `1` | `1/5 = 0,200` | Khi siết ngưỡng dưới `0,30 m` vẫn bỏ lọt lệch `0,10–0,15 m`, nhưng nhạy khi kéo `#5350` lên `-1,52 m`; dễ bị hàng rào/cây kéo `ground_z` ảo |
+| `R_SIZE` | `3` | `2` | `2/3 = 0,667` | `0` | `0` | `null` (`0/0`) | Chính xác cao nhất trong 7 luật: phát hiện `2` `Cyclist` ngắn (`#4718`, `#4732`) và `1` xe đậu không người lái (`#4719`) ở R1 |
+| `R_PTS` | `0` | `0` | `null` (`0/0`) | `0` | `0` | `null` (`0/0`) | Không có hộp `< 5` điểm trong `50 m` ở cả hai vòng |
+| `R_OVERLAP` | `0` | `0` | `null` (`0/0`) | `0` | `0` | `null` (`0/0`) | Nhóm đã lọc sạch hộp trùng ngay từ `T` (xem ca tự tạo `IoU = 0,650` bên dưới) |
+| `R_YAW_ALIGN` | `2` | `0` | `0/2 = 0,000` | `4` | `0` | `0/4 = 0,000` | `2` cờ R1 và `4` cờ R2 đều rơi vào 2 xe bị che góc (`s01f52/4682→5350`, `s04f04/5238`) |
+| `R_GHOST_GROUND` | `3` | `1` | `1/3 = 0,333` | `2` | `0` | `0/2 = 0,000` | Bắt trúng hộp ma sát đất (`s05f41/p8`); các cờ còn lại ở `#4690→#5357` do tán cây làm `ground_z` ảo `+1,83 m` |
+| `R_CENTER_OFFSET` | `3` | `1` | `1/3 = 0,333` | `0` | `0` | `null` (`0/0`) | Bắt trúng `s03f21/5212` ở R1; R2 giảm về `0` cờ |
 
 ---
 
@@ -79,5 +79,5 @@
 
 - **Đồng bộ với `ket-qua/guideline_v1.md` & `ket-qua/cr_form.csv`:**
   - `DX-01` (`da_duyet`), `DX-02` (`da_duyet`), `DX-04` (`da_duyet`) không đổi ngưỡng hình học Bảng 4.3 (`±15%`) và giữ nguyên ngưỡng `R_DAY` (`0,30 m`) vì `DX-03` đang `cho_duyet`.
-  - Nếu Coach công bố **Đơn đổi yêu cầu** ở mốc chuyển Vòng 2 (ví dụ Đơn A siết `30 m`, `±5%`/`±10%`), `BAO` sẽ cập nhật trực tiếp ngưỡng trong `ket-qua/checks.py` và chạy lại `script_eval.py --round 2`.
-- **Quy trình Cổng QC Vòng 2:** trước khi chuyền từng lượt (`T → K1 → K2`), người kiểm chạy `python ket-qua/checks.py <snapshot_tam.csv> --data-vf "DUONG_DAN_DATA_VF"`, xử lý toàn bộ cờ thật (hoặc ghi rõ lý do giữ lại vào cột `co_bi_script_co` và `ghi_chu` trong `audit_log_r2.csv` đối với cờ nhầm như `s03f13/1581` hoặc `s04f04/5238`).
+  - Coach không công bố thay đổi bắt buộc thêm ngưỡng cứng ngoài `guideline_v1.md`, nên `BAO` giữ nguyên `checks.py` làm **Cổng QC Vòng 2** và bổ sung hậu kiểm cho 2 nhóm cờ nhầm đã xác minh trên camera (`s03f13/1581→5530`, `s04f04/5238`, `s01f52/4682→5350` PCA và `s02f19/4690→5357` tán cây).
+- **Quy trình Cổng QC Vòng 2:** Trước mỗi lượt xuất (`T → K1 → K2`), chạy `python ket-qua/checks.py <snapshot.csv> --data-vf "DUONG_DAN_DATA_VF"`. Trên toàn bộ bản chốt `r2_L{1..4}_K2.csv`, số cờ thật giảm còn **`0`**, chỉ giữ lại `5` cờ nhầm đã đối chiếu camera và giải trình rõ trong `audit_log_r2.csv` (`co_bi_script_co=co/khong`).
