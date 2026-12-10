@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|---|
 | `BAO` | Nguyễn Văn Bảo | `2A202603104` | `@baobao201` | `L1` | Team Lead & Script Lead (kiêm Điều phối) | `_(chờ tạo task L1)_` |
 | `KIEN` | Hồ Trung Kiên | `2A202603090` | `@TrungKien0905` | `L2` | Guideline Owner | `_(chờ tạo task L2)_` |
-| `KHANH` | Vũ Duy Khanh | `2A202603142` | `@o0DzeroK0o` | `L3` | Audit Lead | `_(chờ tạo task L3)_` |
+| `KHANH` | Vũ Duy Khanh | `2A202603142` | `@o0DzeroK0o` | `L3` | Audit Lead | `47` (máy KHANH, job `46`) |
 | `DIEP` | Nguyễn Tuấn Điệp | `2A202603057` | `@diepnguyentuan` | `L4` | QA Lead (QC 5 & Gold) | `_(chờ tạo task L4)_` |
 
 ## 2. Lịch chuyền tay Vòng 1 (`ket-qua/schedule.csv`)

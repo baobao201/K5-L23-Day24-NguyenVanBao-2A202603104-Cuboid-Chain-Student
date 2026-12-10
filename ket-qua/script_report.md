@@ -62,7 +62,7 @@
 ## 3. Minh họa ví dụ cờ đúng & cờ nhầm (đối chiếu `bev_viz.py`)
 
 ### 3.1 Cờ bắt đúng (tối đa 3 ví dụ)
-1. `_(VD1: snapshot, frame, box_id, luật, mã lỗi, mô tả dấu hiệu trên BEV/side view)_`
+1. `r1_L2_T.csv` · `s05f41/p8` · `R_GHOST_GROUND` · `E6`. Trong hộp Car chỉ có 1/49 điểm (2,0%) cao hơn nền 0,25 m. Góc nhìn ngang cho thấy các điểm tập trung sát nền ở z ≈ −1,18 m. Cam07 thấy dải cây thấp. KHANH đã đối chiếu BEV và camera trên bản nhận của Kiên. Kết quả đối sánh audit sẽ tính sau khi chốt nhật ký.
 2. `_(VD2)_`
 3. `_(VD3)_`
 *(Nếu luật mới nào chưa kích hoạt được ca thật trong Vòng 1, ghi thêm 1 ca tự tạo ở đây và chú thích rõ nằm ngoài số đo chính thức.)*
