@@ -177,8 +177,28 @@ def rule_ghost_ground(box, ctx):
     return []
 
 
-# Placeholder for team rules to be merged at T4:
-# - rule_center_offset (DIEP) -> ["E7"]
+def rule_center_offset(box, ctx):
+    """Flag non-occluded cuboids whose above-ground point centroid shifts off-center beyond LiDAR self-occlusion (DIEP)."""
+    if box["occluded"]:
+        return []
+    pts = ctx.points_in_box(box)
+    ground = ctx.ground_z(box)
+    if ground is not None:
+        pts = pts[pts[:, 2] > ground + 0.25]
+    if len(pts) < 15:
+        return []
+    dx = float(np.mean(pts[:, 0])) - box["x"]
+    dy = float(np.mean(pts[:, 1])) - box["y"]
+    r = math.hypot(box["x"], box["y"])
+    if r < 1e-6:
+        return ["E7"] if math.hypot(dx, dy) > 0.35 else []
+    rx, ry = box["x"] / r, box["y"] / r
+    # LiDAR self-occlusion shifts points toward the sensor (radial < 0); outward (> 0.35 m) or large cross-ray shift indicates E7.
+    radial_out = dx * rx + dy * ry
+    cross_ray = abs(-dx * ry + dy * rx)
+    if radial_out > 0.35 or cross_ray > max(0.75, 0.28 * box["l"]):
+        return ["E7"]
+    return []
 
 
 def load_snapshot(path):
